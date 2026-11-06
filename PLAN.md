@@ -3,7 +3,8 @@
 Fuente única de lo que falta por hacer. La mantiene el **Planificador**; el **Ejecutor** y **Codex** solo
 marcan avances (estado + nota corta) y no agregan tareas nuevas sin pasar por aquí.
 
-Sitio: https://portafoliomargge.netlify.app · Repo: `445599Vincent/portafolio-margge` (push a `main` = deploy).
+Sitio: https://portafoliomargge.netlify.app (pausado; pasa a Vercel, ver sección D) · Repo:
+`445599Vincent/portafolio-margge` (push a `main` = deploy).
 
 ---
 
@@ -100,17 +101,50 @@ Estados: `Pendiente` · `Bloqueado` (falta info del usuario o de Margge) · `En 
 | P-23 | Quitar insignia "Powered by Netlify": Project configuration → General → Powered by Netlify badge → Off | Usuario (en Netlify) | Cancelado — se deja Netlify |
 
 
-### D. Migración de hosting a Cloudflare Pages (decisión 2026-10-01)
+### D. Migración de hosting a Vercel (decisión 2026-11-05, reemplaza Cloudflare)
 
-Motivo: Netlify gratis = 300 créditos/mes (15 por deploy de producción + 20 por GB de tráfico) y se pausó.
-Cloudflare Pages gratis: 500 builds/mes y tráfico estático ilimitado. Netlify sigue sirviendo la versión
-actual hasta el cambio definitivo.
+Motivo: Netlify gratis (300 créditos/mes) se pausó. El usuario elige **Vercel Hobby** sabiendo que sus
+condiciones prohíben el uso comercial (riesgo: pueden pausar el sitio). Por eso se **mantiene la exportación
+estática** de la rama `migracion-cloudflare`: el sitio sigue siendo portable y pasar a Cloudflare Pages
+sería un cambio de configuración, no de código.
 
 | Id | Tarea | Agente · modelo · esfuerzo | Estado |
 |---|---|---|---|
-| P-30 | Migración técnica en rama `migracion-cloudflare`: exportación estática, imágenes optimizadas en build, formulario a Formspree, `_headers`, docs | Codex · GPT-6-Sol · high | Pendiente |
-| P-31 | Crear cuenta Formspree (formulario "contacto") y cuenta Cloudflare; conectar el repo en Pages con la configuración que entregue el Planificador | Usuario | Pendiente |
-| P-32 | Cambio definitivo: merge a `main`, verificar sitio en `*.pages.dev`, envío de prueba del formulario, desconectar Netlify | Codex · GPT-6-Luna · low + Usuario | Bloqueado (P-30, P-31) |
+| P-30 | Migración técnica en rama `migracion-cloudflare`: exportación estática, imágenes optimizadas en build, formulario a Formspree, `_headers`, docs | Codex · GPT-6-Sol · high | En curso — cambios sin commit en la rama; se cierra junto con P-33 |
+| P-31 | Cuentas Formspree + Cloudflare | Usuario | Cancelado — reemplazado por P-34 |
+| P-32 | Cambio definitivo a Cloudflare | Codex + Usuario | Cancelado — reemplazado por P-35 |
+| P-33 | Terminar P-30 y adaptarlo a Vercel (ver encargo abajo); commit y push de la **rama** (no `main`) | Codex · GPT-6-Sol · high | Pendiente |
+| P-34 | Crear formulario en Formspree; en Vercel (Hobby) importar el repo de GitHub y cargar las variables (ver checklist abajo) | Usuario | Pendiente |
+| P-35 | Cambio definitivo: verificar el preview de la rama en Vercel, merge a `main`, verificar `*.vercel.app` en producción, envío de prueba del formulario, desconectar Netlify del repo | Codex · GPT-6-Luna · low + Usuario | Bloqueado (P-33, P-34) |
+
+#### Encargo P-33 (pegar a Codex)
+
+> P-33 · Codex · GPT-6-Sol · `high`. Rama `migracion-cloudflare` (hay trabajo tuyo de P-30 sin commit:
+> `output: "export"`, `image-loader.mjs`, `scripts/`, `tests/`, `public/_headers`, Formspree). El destino
+> cambia de Cloudflare Pages a **Vercel** (Hobby, framework preset Next.js). Mantén la exportación estática.
+> 1. Termina P-30 si quedó algo pendiente.
+> 2. Vercel ignora `public/_headers`: crea `vercel.json` con las mismas cabeceras (seguridad, caché inmutable
+>    de `/_next/static/*` y `/_img/*`, `Content-Type: image/png` en `/opengraph-image` y `/twitter-image`).
+>    Deja `_headers` para que Cloudflare siga siendo una salida de emergencia.
+> 3. Comprueba que `postbuild` (`finalize-static-export.mjs`) y `prebuild` funcionan en el build de Vercel
+>    (Node 22; `sharp` como devDependency debe instalarse) y que Vercel sirve `out/` correctamente: rutas
+>    `/proyectos/<slug>` sin `.html`, 404 personalizada, imágenes sociales.
+> 4. `.env.example`, `src/data/site.ts` (comentario) y README: Vercel como hosting principal; con Vercel no
+>    hace falta `NEXT_PUBLIC_SITE_URL` (usa `VERCEL_PROJECT_PRODUCTION_URL`). Documentar las variables de P-34
+>    y Cloudflare como alternativa. `netlify.toml` se queda hasta P-35.
+> 5. `npm run check` sin errores. Commit `P-33: …` y `git push -u origin migracion-cloudflare` (**no** merge a
+>    `main`). Marca P-30 y P-33 como `Hecho` aquí con una nota.
+>
+> Aceptación: `npm run check` y `npm test` pasan; `vercel.json` válido; README explica el despliegue en Vercel.
+
+#### Checklist P-34 (usuario)
+
+1. Formspree: crear cuenta y formulario "contacto"; copiar el endpoint `https://formspree.io/f/…`.
+2. Vercel: crear cuenta con GitHub (plan Hobby) → Add New → Project → importar `445599Vincent/portafolio-margge`.
+   Framework: Next.js (detectado). No cambiar build ni output.
+3. Variables (Production y Preview): `NEXT_PUBLIC_FORM_PROVIDER=formspree`, `NEXT_PUBLIC_FORM_ENDPOINT=<endpoint>`,
+   `SITE_NOINDEX=true`. Opcional en Preview: `SHOW_PLACEHOLDERS=true`.
+4. El primer deploy desde `main` todavía usa Netlify Forms (el formulario no enviará): es normal hasta P-35.
 
 ---
 
@@ -119,7 +153,9 @@ actual hasta el cambio definitivo.
 - Sitio oculto de buscadores (`SITE_NOINDEX=true` en `netlify.toml`) hasta tener contenido real.
 - Nombre correcto: **Margge** Jiménez.
 - Marcas confirmadas: Cava Alta y Cedaky Mall (trabajo directo). Los proyectos de ejemplo no se asocian a marcas reales.
-- Hosting: se migra a Cloudflare Pages (gratis, uso comercial, tráfico ilimitado). Vercel Hobby descartado (prohíbe uso comercial).
+- Hosting (2026-11-05): se migra a **Vercel Hobby** por decisión del usuario, aceptando que sus condiciones
+  prohíben el uso comercial. Mitigación: exportación estática portable; si Vercel pausa el sitio → Vercel Pro
+  (20 USD/mes) o Cloudflare Pages (gratis, ya preparado con `_headers`). Antes se había elegido Cloudflare.
 - P-21: servicios no confirmados se muestran con nombre + etiqueta "Por confirmar" (sin descripciones provisionales).
 - P-11: sin JS se aceptan como degradación el menú móvil (contenido y footer accesibles) y los filtros (tarjetas visibles).
 - Rendimiento cerrado (2026-09-30): PageSpeed móvil 99. Las cifras bajas previas eran por la CPU local.
