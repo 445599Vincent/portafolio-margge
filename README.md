@@ -21,7 +21,7 @@ Antes de publicar, ejecuta:
 npm run check
 ```
 
-`npm run check` ejecuta, en orden, el chequeo de tipos, ESLint y el build de producción. También puedes usar `npm run typecheck`, `npm run lint` o `npm run build` por separado durante el desarrollo.
+`npm run check` ejecuta, en orden, el chequeo de tipos, ESLint, el build de producción y las pruebas. También puedes usar `npm run typecheck`, `npm run lint`, `npm test` o `npm run build` por separado durante el desarrollo. El build genera el sitio estático en `out/`.
 
 ## Dónde editar el contenido
 
@@ -74,9 +74,11 @@ El CTA de cada caso enlaza a `/?proyecto=<slug>#contacto`. Al llegar, el formula
 
 Copia `.env.example` como `.env.local`. Nunca subas secretos al repositorio. Las variables con prefijo `NEXT_PUBLIC_` quedan expuestas al navegador, por lo que solo deben contener identificadores o URLs públicas.
 
-- `NEXT_PUBLIC_SITE_URL`: URL pública absoluta opcional usada por metadatos, sitemap, robots y JSON-LD. Si está vacía, el sitio usa `VERCEL_PROJECT_PRODUCTION_URL` en Vercel, `URL` en Netlify y `http://localhost:3000` en local, en ese orden.
+- `NEXT_PUBLIC_SITE_URL`: URL pública absoluta usada por metadatos, sitemap, robots y JSON-LD. En Cloudflare Pages debes definirla explícitamente; si está vacía, el sitio usa `VERCEL_PROJECT_PRODUCTION_URL` en Vercel, `URL` en Netlify y `http://localhost:3000` en local, en ese orden.
 - `NEXT_PUBLIC_FORM_PROVIDER`: `none`, `netlify`, `formspree` o `api`.
 - `NEXT_PUBLIC_FORM_ENDPOINT`: endpoint público para Formspree, Supabase Edge Function o API propia.
+- `SITE_NOINDEX`: usa `true` mientras el sitio no deba aparecer en buscadores; quítala para el lanzamiento.
+- `SHOW_PLACEHOLDERS`: usa `true` solo en previews editoriales para mostrar y exportar contenido provisional.
 - `NEXT_PUBLIC_GA_ID`: identificador de Google Analytics 4.
 - `NEXT_PUBLIC_CLARITY_ID`: identificador de Microsoft Clarity.
 - `NEXT_PUBLIC_GSC_VERIFICATION`: código de verificación de Google Search Console.
@@ -114,6 +116,39 @@ Para GA4, define `NEXT_PUBLIC_GA_ID` con el identificador de medición. Para Mic
 Para Google Search Console, añade el valor del meta tag de verificación en `NEXT_PUBLIC_GSC_VERIFICATION`. La etiqueta se genera desde el layout. Tras desplegar, registra el sitemap en `/sitemap.xml`.
 
 ## Despliegue
+
+### Cloudflare Pages
+
+Conecta el repositorio como un proyecto de Pages con esta configuración exacta:
+
+- Framework preset: `None`.
+- Build command: `npm run build`.
+- Build output directory: `out`.
+- Root directory: la raíz del repositorio.
+- Versión de Node.js: `22` (variable `NODE_VERSION=22`).
+
+Variables de producción:
+
+```text
+NEXT_PUBLIC_SITE_URL=https://<proyecto>.pages.dev
+NEXT_PUBLIC_FORM_PROVIDER=formspree
+NEXT_PUBLIC_FORM_ENDPOINT=https://formspree.io/f/<id-real>
+SITE_NOINDEX=true
+NODE_VERSION=22
+```
+
+Sustituye la URL de Pages y el endpoint por los valores reales. Añade opcionalmente `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID` y `NEXT_PUBLIC_GSC_VERIFICATION`. No definas `SHOW_PLACEHOLDERS` en producción: P-21 excluye los casos y secciones provisionales. Para el lanzamiento definitivo, elimina `SITE_NOINDEX`.
+
+Next.js se exporta como HTML estático y no usa un optimizador de imágenes en runtime. El `prebuild` recorre `public/assets/`, genera candidatos WebP responsivos en `public/_img/` con Sharp y el loader personalizado mantiene los `srcset` y `sizes` de `next/image`. La carpeta generada se ignora en Git, pero se copia a `out/_img/` durante cada build. `public/_headers` aplica caché inmutable a esos archivos y a `/_next/static/`, además de las cabeceras básicas de seguridad.
+
+Para revisar el resultado local:
+
+```bash
+npm run build
+npx serve out
+```
+
+El formulario usa Formspree tanto con JavaScript como mediante el `POST` nativo del navegador. `netlify.toml` y `public/__forms.html` se conservan temporalmente hasta P-32 para permitir rollback; Cloudflare no ejecuta Netlify Forms.
 
 ### Netlify
 

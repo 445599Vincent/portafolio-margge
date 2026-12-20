@@ -14,8 +14,8 @@ export const site = {
     "Más de 5 años en agencias diseñando estrategia, contenido y comunicación para marcas de distintos sectores.",
 
   /**
-   * URL pública (SEO, sitemap, Open Graph). Prioridad: NEXT_PUBLIC_SITE_URL →
-   * URL de producción que inyectan Vercel o Netlify en el build → localhost en desarrollo.
+   * URL pública (SEO, sitemap, Open Graph). Prioridad: NEXT_PUBLIC_SITE_URL (definirla
+   * explícitamente en Cloudflare Pages) → URL de Vercel o Netlify → localhost en desarrollo.
    */
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||

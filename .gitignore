@@ -1,6 +1,7 @@
 node_modules/
 .next/
 out/
+public/_img/
 .env*.local
 .env
 *.tsbuildinfo

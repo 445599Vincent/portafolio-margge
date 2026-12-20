@@ -18,9 +18,13 @@ import { CaseNav } from "@/sections/case-study/CaseNav";
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
+const EMPTY_STATIC_EXPORT_SLUG = "__sin-proyectos__";
 
 export function generateStaticParams() {
-  return visibleProjects.map((p) => ({ slug: p.slug }));
+  const params = visibleProjects.map((p) => ({ slug: p.slug }));
+  // Next 16 exige al menos un parámetro con `output: "export"`. El slug técnico
+  // llega a `notFound()` y permite exportar cuando P-21 oculta todos los casos.
+  return params.length > 0 ? params : [{ slug: EMPTY_STATIC_EXPORT_SLUG }];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

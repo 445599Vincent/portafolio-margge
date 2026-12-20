@@ -5,6 +5,7 @@ import { contactContent, projectTypes } from "@/data/contact";
 import { site } from "@/data/site";
 import {
   FORM_NAME,
+  formProvider,
   isFormConnected,
   submitContact,
   validateContact,
@@ -24,6 +25,9 @@ import { ArrowRight } from "@/components/ui/Icons";
 type Status = "idle" | "sending" | "success" | "error" | "not-connected";
 
 const empty: ContactPayload = { name: "", company: "", email: "", projectType: "", message: "" };
+const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
+const usesNetlifyFallback = formProvider === "netlify";
+const nativeFormAction = formProvider === "formspree" && formEndpoint ? formEndpoint : "/__forms.html";
 
 const fieldBase =
   "mt-2 block w-full rounded-none border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-base text-ink transition-colors duration-300 placeholder:text-muted/70 focus:border-ink focus:outline-none focus:ring-0 aria-[invalid=true]:border-red-700";
@@ -140,13 +144,13 @@ export function ContactForm({ projectTitles }: Props) {
       ref={formRef}
       name={FORM_NAME}
       method="POST"
-      action="/__forms.html"
+      action={nativeFormAction}
       noValidate
       onSubmit={onSubmit}
       className="grid gap-8 sm:grid-cols-2"
       aria-describedby="form-note"
     >
-      <input type="hidden" name="form-name" value={FORM_NAME} />
+      {usesNetlifyFallback && <input type="hidden" name="form-name" value={FORM_NAME} />}
       <p className="hidden">
         <label>
           No llenar este campo: <input name="bot-field" tabIndex={-1} autoComplete="off" />
