@@ -185,6 +185,14 @@ Fichas con radio 24–28 px, botones y etiquetas en píldora, retrato en arco.
 
 Orden: P-40 sola → P-41, P-42 y P-43 en paralelo (archivos disjuntos) → P-44 y P-45 → P-46 → P-47.
 
+**Movimiento (orden del usuario, 2026-12-22: «recuerda agregarle las animaciones también que llevará»):** P-46 es
+obligatoria, no recortable: fichas que se elevan y cambian de color al pasar el cursor, etiquetas que rebotan al
+entrar, cambio de color de fondo entre secciones. Nivel moderado, solo CSS o JS mínimo, con
+`prefers-reduced-motion` y sin JS funcionando. P-41 a P-45 dejan ya sus estados de hover y foco y los ganchos
+de entrada (`data-reveal`, `data-reveal-tag` en etiquetas e insignias, `data-surface="<color>"` en cada
+`<section>`), para que P-46 no rehaga marcado. La auditoría de P-46 comprueba el movimiento en headless (estado
+inicial, final y variante con movimiento reducido).
+
 Pendiente del usuario: valores de la identidad personal de Margge (colores, tipografías, logo). Si llegan,
 se ajustan los tokens de P-40 con un encargo corto; no bloquea.
 
