@@ -58,7 +58,7 @@ const INLINE_HEAD_SCRIPT =
   "if((n.nodeType===8&&/Netlify/.test(n.data))||(n.nodeType===3&&!n.data.trim()))n.remove()});";
 
 export const viewport: Viewport = {
-  themeColor: "#f5f2ec",
+  themeColor: "#3d3a35",
   width: "device-width",
   initialScale: 1,
 };
