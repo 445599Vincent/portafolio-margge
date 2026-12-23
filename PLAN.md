@@ -175,8 +175,8 @@ Fichas con radio 24–28 px, botones y etiquetas en píldora, retrato en arco.
 | Id | Entrega | Archivos | Agente · modelo | Depende de | Estado |
 |---|---|---|---|---|---|
 | P-40 | Base visual: tokens, tipografías con `next/font`, utilidades (`font-display`, `eyebrow`, `.ph`), botones y títulos de sección. El sitio debe quedar coherente aunque las secciones aún tengan la composición anterior | `globals.css`, `layout.tsx`, `components/ui/*` | Ejecutora · Opus | — | Verificado — integrada en `work` (`1c482f4`). Acento de texto `#8f3413` (terracota oscurecida) pendiente de visto bueno del usuario |
-| P-41 | Navbar (píldoras, menú móvil) + Hero (nombre como titular, etiqueta de cargo, retrato en arco sobre durazno, insignia «+5») | `components/layout/Navbar.tsx`, `sections/Hero.tsx` | Ejecutora · Opus | P-40 | En curso — ejecutora `p40-base-visual`, rama `p41-navbar-hero` |
-| P-42 | Proyectos en mosaico (destacada 2×2 + fichas de color e imagen; las fichas sin imagen se ven terminadas) conservando el filtro `?categoria=`; fila de marcas | `sections/Projects.tsx`, `ProjectsGallery.tsx`, `Brands.tsx`, `components/ProjectCard.tsx`, `BrandLogo.tsx` | Ejecutora · Opus | P-40 | Pendiente |
+| P-41 | Navbar (píldoras, menú móvil) + Hero (nombre como titular, etiqueta de cargo, retrato en arco sobre durazno, insignia «+5») | `components/layout/Navbar.tsx`, `sections/Hero.tsx` | Ejecutora · Opus | P-40 | Verificado — integrada en `work` (`50c2b1e`). A revisar por el usuario: barra siempre en píldora de tinta; el durazno enmarca la foto (para recortarla sobre durazno hace falta PNG transparente) |
+| P-42 | Proyectos en mosaico (destacada 2×2 + fichas de color e imagen; las fichas sin imagen se ven terminadas) conservando el filtro `?categoria=`; fila de marcas | `sections/Projects.tsx`, `ProjectsGallery.tsx`, `Brands.tsx`, `components/ProjectCard.tsx`, `BrandLogo.tsx` | Ejecutora · Opus | P-40 | En curso — ejecutora `p40-base-visual`, rama `p42-proyectos` |
 | P-43 | Sobre mí (fondo durazno, cifras en fichas), Servicios (mosaico; mantener `<details>` y `ServiceCta`), Metodología (6 pasos sobre carbón), Experiencia, Testimonios | `sections/About.tsx`, `Services.tsx`, `Process.tsx`, `Experience.tsx`, `Testimonials.tsx`, `components/ServiceCard.tsx`, `ExperienceItem.tsx`, `TestimonialCard.tsx` | Ejecutora · Sonnet | P-40 | Pendiente |
 | P-44 | Contacto (fondo tinta, formulario en ficha blanca), CTA final, Footer, 404 | `sections/Contact.tsx`, `ContactForm.tsx` (sin cambiar su lógica), `FinalCTA.tsx`, `components/CTA.tsx`, `SocialLinks.tsx`, `layout/Footer.tsx`, `app/not-found.tsx` | Ejecutora · Sonnet | P-40 | Pendiente |
 | P-45 | Caso de estudio en el nuevo lenguaje. Sin maqueta: la ejecutora propone y manda capturas antes de cerrar | `sections/case-study/*`, `app/proyectos/[slug]/page.tsx` | Ejecutora · Opus | P-41, P-42 | Pendiente |
@@ -205,7 +205,7 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
 
 | Ejecutora (sesión) | Rama / worktree | Modelo | Estado | Reutilizable para |
 |---|---|---|---|---|
-| `p40-base-visual` (`local_f97f31d4…`) | worktree `.claude/worktrees/p40-base-visual-1fb309`; una rama por entrega (`p41-navbar-hero`, …) | Opus | P-41 en curso | Única ejecutora disponible: recibe P-42, P-43, P-44, P-45 y P-46 en serie |
+| `p40-base-visual` (`local_f97f31d4…`) | worktree `.claude/worktrees/p40-base-visual-1fb309`; una rama por entrega (`p41-navbar-hero`, …) | Opus | P-42 en curso | Única ejecutora disponible: recibe P-42, P-43, P-44, P-45 y P-46 en serie |
 
 #### Bitácora del rediseño
 
@@ -217,6 +217,10 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
   horizontal a 360 px, consola limpia, sin JS todo visible (formulario POST, 8 `<details>`), movimiento reducido sin
   animaciones; pares de contraste recalculados, todos AA. Capturas: `.capturas/P-40/` (4).
 - 2026-12-23 00:30: P-41 encargada a `p40-base-visual` (rama `p41-navbar-hero`).
+- 2026-12-23 01:05: **P-41 aceptada e integrada** (`50c2b1e`). Auditoría: solo `Navbar.tsx` y `Hero.tsx`; `npm run check`
+  OK (5/5); headless propio: sin scroll a 360 px, consola limpia, sin JS y movimiento reducido correctos. Quitó el
+  estado `scrolled` (la barra tiene superficie propia) y el rótulo `about.focus` del hero. Capturas: `.capturas/P-41/`
+  (5 de la ejecutora + `auditoria/`). P-42 encargada a la misma ejecutora (rama `p42-proyectos`).
 - **Aparcado 1 — lanzar ejecutoras nuevas:** el modo automático de permisos bloqueó `start_session` para P-42 y P-43
   (dos intentos, sin regla nombrada). La planificadora no lo rodea. Mientras el usuario no lo apruebe, las entregas van
   **en serie** a la única ejecutora existente: P-41 → P-42 → P-43 → P-44 → P-45 → P-46.
