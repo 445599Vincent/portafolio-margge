@@ -16,10 +16,10 @@ export function ServiceCta({ projectType, serviceName }: Props) {
           message: `Hola Margge, me interesa el servicio de ${serviceName.toLowerCase()}. `,
         })
       }
-      className="group/cta inline-flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
+      className="group/cta inline-flex min-h-11 items-center gap-2 rounded-pill border-2 border-current px-4 py-1.5 text-sm font-bold transition-colors duration-300 hover:border-ink hover:bg-peach hover:text-ink"
     >
       Consultar sobre este servicio
-      <ArrowRight className="size-4 transition-transform duration-300 group-hover/cta:translate-x-1" />
+      <ArrowRight className="size-4 shrink-0 transition-transform duration-300 group-hover/cta:translate-x-1" />
     </a>
   );
 }

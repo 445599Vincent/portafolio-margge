@@ -1,34 +1,54 @@
+import type { CSSProperties } from "react";
+import Link from "next/link";
 import { services } from "@/data/services";
 import { sectionIndex } from "@/data/sections";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { ServiceCard } from "@/components/ServiceCard";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { ArrowRight } from "@/components/ui/Icons";
+import { cn } from "@/lib/content";
+
+/** Columnas que ocupa la ficha de contacto para cerrar la última fila, según cuántos servicios sobren. */
+const closingSpan = ["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"];
 
 export function Services() {
   if (services.length === 0) return null;
   return (
-    <section id="servicios" aria-labelledby="servicios-title" className="border-t border-line py-24 sm:py-32 lg:py-40">
-      <div className="container-site grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionTitle
-            index={sectionIndex("servicios")}
-            eyebrow="Servicios"
-            id="servicios-title"
-            title="Cómo puedo ayudarte"
-            description="Servicios como consultora independiente. Cada proyecto se adapta al momento y a los objetivos de la marca."
-          />
-          <div className="mt-10 hidden lg:block" data-reveal>
-            <ButtonLink href="/#contacto">Cuéntame tu proyecto</ButtonLink>
-          </div>
-        </div>
-        <ul data-reveal>
+    <section
+      id="servicios"
+      aria-labelledby="servicios-title"
+      data-surface="paper"
+      className="bg-paper py-20 sm:py-28 lg:py-32"
+    >
+      <div className="container-site">
+        <SectionTitle
+          index={sectionIndex("servicios")}
+          eyebrow="Servicios"
+          id="servicios-title"
+          title="Cómo puedo ayudarte"
+          description="Servicios como consultora independiente. Cada proyecto se adapta al momento y a los objetivos de la marca."
+        />
+        <ul className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {services.map((s, i) => (
             <ServiceCard key={s.id} service={s} index={i} />
           ))}
+          <li
+            data-reveal
+            style={{ "--reveal-delay": `${(services.length % 3) * 70}ms` } as CSSProperties}
+            className={cn(services.length % 2 === 0 && "sm:col-span-2", closingSpan[services.length % 3])}
+          >
+            <Link
+              href="/#contacto"
+              className="group tile-hover flex h-full min-h-60 flex-col justify-between gap-8 rounded-card-lg bg-terracotta p-6 text-ink hover:bg-ink hover:text-peach sm:p-7"
+            >
+              <span className="flex size-11 items-center justify-center self-end rounded-pill bg-ink text-peach transition-colors duration-500 group-hover:bg-peach group-hover:text-ink">
+                <ArrowRight className="size-5" />
+              </span>
+              <span className="font-display text-4xl text-balance sm:text-5xl lg:text-4xl xl:text-5xl">
+                Cuéntame tu proyecto
+              </span>
+            </Link>
+          </li>
         </ul>
-        <div className="lg:hidden">
-          <ButtonLink href="/#contacto">Cuéntame tu proyecto</ButtonLink>
-        </div>
       </div>
     </section>
   );

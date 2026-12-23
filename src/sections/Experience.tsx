@@ -6,7 +6,12 @@ import { ExperienceItem } from "@/components/ExperienceItem";
 export function Experience() {
   if (visibleExperience.length === 0) return null;
   return (
-    <section id="experiencia" aria-labelledby="experiencia-title" className="py-24 sm:py-32 lg:py-40">
+    <section
+      id="experiencia"
+      aria-labelledby="experiencia-title"
+      data-surface="paper"
+      className="bg-tint-sand py-20 sm:py-28 lg:py-32"
+    >
       <div className="container-site">
         <SectionTitle
           index={sectionIndex("experiencia")}
@@ -15,7 +20,7 @@ export function Experience() {
           title="Recorrido profesional"
           description="Más de 5 años en agencias, trabajando con equipos creativos y cuentas de distintos sectores."
         />
-        <ol className="mt-16 sm:mt-20">
+        <ol className="mt-12 grid gap-4 sm:mt-16 lg:gap-5">
           {visibleExperience.map((entry) => (
             <ExperienceItem key={entry.id} entry={entry} />
           ))}

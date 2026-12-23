@@ -17,63 +17,68 @@ export function ExperienceItem({ entry }: { entry: ExperienceEntry }) {
   const accounts = visibleTexts(entry.accounts.map(accountName));
 
   return (
-    <li className="relative grid gap-6 border-t border-line py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12 lg:py-12" data-reveal>
-      {/* Punto del timeline */}
-      <span aria-hidden className="absolute -top-[5px] left-0 size-[9px] rounded-full bg-accent" />
-
-      <div>
-        <Content text={entry.period} as="p" className="font-mono text-xs tracking-wide text-muted" />
-        <Content text={entry.company} as="h3" className="font-display mt-3 text-3xl sm:text-4xl" />
-        <Content text={entry.role} as="p" className="mt-2 text-base font-medium" />
-        {entry.location && <Content text={entry.location} as="p" className="mt-1 text-sm text-muted" />}
-      </div>
-
-      <div className="grid gap-8 sm:grid-cols-2">
-        {responsibilities.length > 0 && (
-          <div className="sm:col-span-2">
-            <h4 className="eyebrow text-muted">Responsabilidades</h4>
-            <ul className="mt-4 space-y-2.5 text-[0.95rem] leading-relaxed">
-              {responsibilities.map((r, i) => (
-                <li key={i} className="flex gap-3">
-                  <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
-                  <Content text={r} />
-                </li>
-              ))}
-            </ul>
+    <li data-reveal>
+      <div className="on-light tile-hover grid gap-8 rounded-card-lg bg-paper p-6 hover:bg-white sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-12 lg:p-10">
+        <div>
+          <div className="flex flex-wrap gap-2">
+            <p data-reveal-tag="" className="on-dark rounded-pill bg-carbon px-4 py-1.5 text-sm font-bold text-paper">
+              <Content text={entry.period} />
+            </p>
+            <p data-reveal-tag="" className="on-color rounded-pill bg-peach px-4 py-1.5 text-sm font-bold text-ink">
+              <Content text={entry.role} />
+            </p>
           </div>
-        )}
+          <Content text={entry.company} as="h3" className="font-display mt-6 text-3xl text-balance sm:text-4xl" />
+          {entry.location && <Content text={entry.location} as="p" className="mt-3 text-muted" />}
+        </div>
 
-        {accounts.length > 0 && (
-          <div>
-            <h4 className="eyebrow text-muted">Marcas / cuentas</h4>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {accounts.map((a, i) => (
-                <li key={i} className="rounded-full border border-line px-3 py-1 text-sm">
-                  <Content text={a} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <div className="grid gap-8 sm:grid-cols-2">
+          {responsibilities.length > 0 && (
+            <div className="sm:col-span-2">
+              <h4 className="eyebrow text-muted">Responsabilidades</h4>
+              <ul className="mt-4 space-y-2.5 text-[0.95rem] leading-relaxed">
+                {responsibilities.map((r, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span aria-hidden className="mt-[0.7em] h-0.5 w-3 shrink-0 bg-terracotta" />
+                    <Content text={r} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
-        {projects.length > 0 && (
-          <div>
-            <h4 className="eyebrow text-muted">Proyectos destacados</h4>
-            <ul className="mt-4 space-y-2">
-              {projects.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={`/proyectos/${p.slug}`}
-                    className="group inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
-                  >
-                    <Content text={p.title} />
-                    <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+          {accounts.length > 0 && (
+            <div>
+              <h4 className="eyebrow text-muted">Marcas / cuentas</h4>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {accounts.map((a, i) => (
+                  <li key={i} data-reveal-tag="" className="rounded-pill border border-ink/40 px-3 py-1 text-sm">
+                    <Content text={a} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {projects.length > 0 && (
+            <div>
+              <h4 className="eyebrow text-muted">Proyectos destacados</h4>
+              <ul className="mt-1">
+                {projects.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      href={`/proyectos/${p.slug}`}
+                      className="group inline-flex min-h-11 items-center gap-2 font-bold underline-offset-4 transition-colors duration-300 hover:text-accent hover:underline"
+                    >
+                      <Content text={p.title} />
+                      <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
     </li>
   );

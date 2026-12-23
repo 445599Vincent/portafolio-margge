@@ -9,14 +9,22 @@ const relationLabel: Record<Testimonial["relation"], string> = {
 
 export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <figure className="flex h-full flex-col justify-between border-t border-ink/80 pt-8" data-reveal>
-      <blockquote className="font-display text-2xl leading-snug sm:text-3xl">
-        <p>“{testimonial.quote}”</p>
+    <figure className="on-light tile-hover flex h-full flex-col rounded-card-lg bg-paper p-6 text-ink hover:bg-white sm:p-9">
+      <span aria-hidden className="font-display h-12 text-8xl leading-none text-terracotta sm:text-9xl">
+        “
+      </span>
+      <blockquote className="font-display mt-6 max-w-3xl text-2xl leading-snug tracking-[-0.02em] sm:text-3xl sm:leading-snug">
+        <p>{testimonial.quote}</p>
       </blockquote>
-      <figcaption className="mt-8 text-sm">
-        <span className="block font-medium">{testimonial.author}</span>
-        <span className="block text-muted">
-          {testimonial.role}, {testimonial.company} · {relationLabel[testimonial.relation]}
+      <figcaption className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-8">
+        <span>
+          <span className="block font-bold">{testimonial.author}</span>
+          <span className="block text-sm text-muted">
+            {testimonial.role}, {testimonial.company}
+          </span>
+        </span>
+        <span data-reveal-tag="" className="rounded-pill bg-peach px-3 py-1 text-xs font-bold">
+          {relationLabel[testimonial.relation]}
         </span>
       </figcaption>
     </figure>
