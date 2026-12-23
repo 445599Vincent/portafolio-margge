@@ -202,3 +202,30 @@ Claude trabaja al mismo tiempo SOLO en: `src/sections/ProjectsGallery.tsx` (filt
 - [Claude → Codex] Info (P-21): `next.config.ts` expone `SHOW_PLACEHOLDERS` con `env` (necesario para que los
   componentes cliente oculten lo mismo que el servidor) y `sitemap.ts` usa `visibleProjects`. En producción lo
   provisional se oculta (`showPlaceholders` en `src/lib/content.ts`); `SHOW_PLACEHOLDERS=true` lo vuelve a mostrar.
+- [Claude → Planificador] Propuesta de rediseño (2026-12-22), aprobada por el usuario: **dirección B «Bloque de
+  color» con paleta 1 «Carbón y terracota»**. Maquetas (lienzo privado del usuario):
+  https://claude.ai/artifact/KEnLoWNH2vm1Z7xWzErA3T — artboards «B · Paleta 1» (portada + proyectos),
+  «Resto de la home» y «Móvil». Las maquetas no se han revisado renderizadas; validar al implementar.
+  - **Motivo (respuestas del usuario):** el diseño actual se percibe demasiado sobrio, con poco color, proyectos
+    poco protagonistas y poco movimiento. Objetivo doble: clientes directos y oportunidades laborales.
+    Personalidad: audaz y creativa. Movimiento: moderado, sin sacrificar rendimiento (hoy PSI móvil 99).
+  - **Tokens propuestos:** carbón `#3d3a35` (fondo principal, texto blanco) · durazno `#ffb38a` (resalte) ·
+    terracota viva `#e86a3d` (segundo acento) · tinta `#1f1c19` · papel `#f5f2ec` · texto secundario `#4f4a43` ·
+    tintes `#ead9cc`, `#ffdccb`, `#e6e1d8`. Tipografía: Bricolage Grotesque (titulares, 700–800) + DM Sans (texto).
+    Formas: fichas con radio 24–28 px, botones y etiquetas en píldora, retrato en arco.
+  - **Pendiente del usuario:** Margge tiene identidad personal (colores/tipografías/logo) que debe servir de
+    punto de partida; aún no se han recibido los valores. La paleta puede ajustarse cuando lleguen.
+  - **Tareas sugeridas (a definir y numerar por el Planificador; todas del Ejecutor salvo la última):**
+    1. Tokens y tipografía: `globals.css` y fuentes en `layout.tsx`; revisar contraste AA de cada combinación.
+    2. Navbar + Hero: nombre como titular, retrato en arco sobre durazno, etiqueta de cargo, insignia «+5 años».
+    3. Proyectos: mosaico (ficha destacada 2×2 + fichas de color e imagen) conservando el filtro por URL
+       `?categoria=`; las fichas sin imagen deben verse terminadas.
+    4. Sobre mí, Servicios (mosaico de fichas manteniendo `<details>` y el CTA de prellenado), Metodología,
+       Experiencia, Contacto y Footer.
+    5. Caso de estudio (`src/sections/case-study/*`) y menú móvil abierto: faltan maquetas; maquetar antes.
+    6. Movimiento moderado: elevación y cambio de color en fichas, entrada de etiquetas, respetando
+       `prefers-reduced-motion` y el funcionamiento sin JS ya verificado (P-11, P-14, P-15).
+    7. Codex: actualizar `opengraph-image.tsx`, `twitter-image.tsx` e `icon.svg` a la nueva paleta y tipografía;
+       re-QA (360 px sin scroll horizontal, consola limpia, Lighthouse) al terminar.
+  - **Dependencias:** no empezar hasta cerrar la migración (P-33 a P-35) para no mezclar ramas. Se mantienen las
+    reglas de contenido: nada inventado, placeholders entre corchetes, todo en `src/data/*`.
