@@ -74,7 +74,7 @@ El CTA de cada caso enlaza a `/?proyecto=<slug>#contacto`. Al llegar, el formula
 
 Copia `.env.example` como `.env.local`. Nunca subas secretos al repositorio. Las variables con prefijo `NEXT_PUBLIC_` quedan expuestas al navegador, por lo que solo deben contener identificadores o URLs públicas.
 
-- `NEXT_PUBLIC_SITE_URL`: URL pública absoluta usada por metadatos, sitemap, robots y JSON-LD. En Cloudflare Pages debes definirla explícitamente; si está vacía, el sitio usa `VERCEL_PROJECT_PRODUCTION_URL` en Vercel, `URL` en Netlify y `http://localhost:3000` en local, en ese orden.
+- `NEXT_PUBLIC_SITE_URL`: URL pública absoluta usada por metadatos, sitemap, robots y JSON-LD. En Vercel no hace falta; en Cloudflare Pages debes definirla. Si está vacía, el sitio usa `VERCEL_PROJECT_PRODUCTION_URL` en Vercel, `URL` en Netlify y `http://localhost:3000` en local, en ese orden.
 - `NEXT_PUBLIC_FORM_PROVIDER`: `none`, `netlify`, `formspree` o `api`.
 - `NEXT_PUBLIC_FORM_ENDPOINT`: endpoint público para Formspree, Supabase Edge Function o API propia.
 - `SITE_NOINDEX`: usa `true` mientras el sitio no deba aparecer en buscadores; quítala para el lanzamiento.
@@ -117,7 +117,39 @@ Para Google Search Console, añade el valor del meta tag de verificación en `NE
 
 ## Despliegue
 
-### Cloudflare Pages
+El sitio se exporta como HTML estático en `out/`, por lo que puede publicarse en cualquier hosting de archivos. **Vercel es el hosting principal**; Cloudflare Pages queda como alternativa.
+
+Next.js no usa un optimizador de imágenes en runtime. El `prebuild` recorre `public/assets/`, genera candidatos WebP responsivos en `public/_img/` con Sharp y el loader personalizado mantiene los `srcset` y `sizes` de `next/image`. La carpeta generada se ignora en Git, pero se copia a `out/_img/` durante cada build. El `postbuild` retira los archivos técnicos que Next.js necesita cuando no hay casos publicados.
+
+Para revisar el resultado local:
+
+```bash
+npm run build
+npx serve out
+```
+
+### Vercel
+
+Importa el repositorio en Vercel (Add New → Project). `vercel.json` ya define todo lo demás y tiene prioridad sobre el panel, así que no cambies el preset, el build ni la carpeta de salida:
+
+- `framework: null` (aparece como «Other») y `outputDirectory: "out"`: Vercel publica el export tal como queda después del `postbuild`.
+- `cleanUrls` y `trailingSlash: false`: los casos se sirven en `/proyectos/<slug>`, sin `.html` ni barra final. `404.html` es la página de error.
+- `headers`: seguridad, caché inmutable y tipo de las imágenes sociales. Vercel ignora `public/_headers`; si cambias uno de los dos archivos, cambia también el otro (`npm test` comprueba que coincidan).
+
+Elige Node.js 22.x en los ajustes del proyecto si no es la versión seleccionada. No omitas las `devDependencies` en la instalación: Sharp, Tailwind y TypeScript se usan durante el build.
+
+Variables de entorno (Settings → Environment Variables):
+
+| Variable | Valor | Entornos |
+| --- | --- | --- |
+| `NEXT_PUBLIC_FORM_PROVIDER` | `formspree` | Production y Preview |
+| `NEXT_PUBLIC_FORM_ENDPOINT` | `https://formspree.io/f/<id-real>` | Production y Preview |
+| `SITE_NOINDEX` | `true` (eliminar para el lanzamiento definitivo) | Production y Preview |
+| `SHOW_PLACEHOLDERS` | `true` (opcional, para revisar el contenido provisional) | Solo Preview |
+
+`NEXT_PUBLIC_SITE_URL` no hace falta: se usa el dominio de producción que Vercel inyecta en `VERCEL_PROJECT_PRODUCTION_URL` (requiere tener activada la exposición de variables de sistema del proyecto). Defínela solo para forzar otro dominio. Las variables se leen durante el build: después de cambiarlas, vuelve a desplegar.
+
+### Cloudflare Pages (alternativa)
 
 Conecta el repositorio como un proyecto de Pages con esta configuración exacta:
 
@@ -139,24 +171,13 @@ NODE_VERSION=22
 
 Sustituye la URL de Pages y el endpoint por los valores reales. Añade opcionalmente `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_CLARITY_ID` y `NEXT_PUBLIC_GSC_VERIFICATION`. No definas `SHOW_PLACEHOLDERS` en producción: P-21 excluye los casos y secciones provisionales. Para el lanzamiento definitivo, elimina `SITE_NOINDEX`.
 
-Next.js se exporta como HTML estático y no usa un optimizador de imágenes en runtime. El `prebuild` recorre `public/assets/`, genera candidatos WebP responsivos en `public/_img/` con Sharp y el loader personalizado mantiene los `srcset` y `sizes` de `next/image`. La carpeta generada se ignora en Git, pero se copia a `out/_img/` durante cada build. `public/_headers` aplica caché inmutable a esos archivos y a `/_next/static/`, además de las cabeceras básicas de seguridad.
+`public/_headers` aplica en Cloudflare las mismas cabeceras que `vercel.json`: caché inmutable en `/_img/` y `/_next/static/`, y seguridad básica.
 
-Para revisar el resultado local:
+El formulario usa Formspree tanto con JavaScript como mediante el `POST` nativo del navegador. `netlify.toml` y `public/__forms.html` se conservan temporalmente hasta completar la migración; ni Vercel ni Cloudflare ejecutan Netlify Forms.
 
-```bash
-npm run build
-npx serve out
-```
-
-El formulario usa Formspree tanto con JavaScript como mediante el `POST` nativo del navegador. `netlify.toml` y `public/__forms.html` se conservan temporalmente hasta P-32 para permitir rollback; Cloudflare no ejecuta Netlify Forms.
-
-### Netlify
+### Netlify (hasta completar la migración)
 
 Importa el repositorio y define las variables de entorno en la interfaz de Netlify. `netlify.toml` ejecuta `npm run build`; Netlify detecta Next.js y aplica su runtime oficial automáticamente. La variable `URL` que inyecta Netlify se usa como URL canónica si `NEXT_PUBLIC_SITE_URL` está vacía. Netlify Forms requiere desplegar el sitio al menos una vez para detectar `public/__forms.html`.
-
-### Vercel
-
-Importa el repositorio como proyecto Next.js. No necesita un archivo de configuración adicional: Vercel detecta el framework, instala dependencias y ejecuta el build. `VERCEL_PROJECT_PRODUCTION_URL`, inyectada por Vercel, se usa automáticamente como URL canónica; define `NEXT_PUBLIC_SITE_URL` únicamente si necesitas sobrescribirla con otro dominio.
 
 ## SEO técnico
 

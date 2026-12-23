@@ -14,8 +14,9 @@ export const site = {
     "Más de 5 años en agencias diseñando estrategia, contenido y comunicación para marcas de distintos sectores.",
 
   /**
-   * URL pública (SEO, sitemap, Open Graph). Prioridad: NEXT_PUBLIC_SITE_URL (definirla
-   * explícitamente en Cloudflare Pages) → URL de Vercel o Netlify → localhost en desarrollo.
+   * URL pública (SEO, sitemap, Open Graph). Prioridad: NEXT_PUBLIC_SITE_URL → dominio de
+   * producción de Vercel (automático, no hace falta configurar nada) → URL de Netlify → localhost en
+   * desarrollo. En Cloudflare Pages hay que definir NEXT_PUBLIC_SITE_URL.
    */
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -23,7 +24,7 @@ export const site = {
     process.env.URL ||
     "http://localhost:3000",
   /**
-   * Indexación en buscadores. Con SITE_NOINDEX="true" (hoy en netlify.toml, mientras haya contenido
+   * Indexación en buscadores. Con SITE_NOINDEX="true" (variable del hosting, mientras haya contenido
    * provisional) todas las páginas llevan `noindex`. Para lanzar: quitar esa variable y volver a publicar.
    */
   indexable: process.env.SITE_NOINDEX !== "true",
