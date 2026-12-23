@@ -1,17 +1,20 @@
-# AGENTS.md — Coordinación Claude + Codex
+# AGENTS.md — Coordinación del equipo de Claude
 
 Portafolio de **Margge Jiménez**, consultora de marketing digital.
 Stack: Next.js 16 (App Router) · React 19 · TypeScript 5.9 · Tailwind CSS v4. Sin dependencias extra salvo acuerdo.
 
 ## Flujo actual (desde 2026-09-30)
 
-- Hay tres roles: **Planificador** (sesión de Claude que define y prioriza), **Ejecutor** (sesión de Claude para
-  diseño/UI/contenido) y **Codex** (ingeniería, integraciones, QA). Ver roles y backlog en **`PLAN.md`**.
+- Hay dos roles: **Planificador** (sesión de Claude que define, prioriza y audita) y **Ejecutor** (sesión de Claude
+  para diseño/UI/contenido y, desde 2026-12-23, también ingeniería, integraciones y QA). Ver roles y backlog en
+  **`PLAN.md`**.
+- **Codex ya no participa** (decisión del usuario, 2026-12-23). Sus archivos y tareas pasan al equipo de Claude; las
+  menciones a Codex que quedan en este documento son historial.
 - Solo se trabaja en tareas con id `P-xx` de `PLAN.md`. Al terminar: `npm run check`, commit `P-xx: …`, push a `main`
   (push = deploy en Netlify) y marcar la tarea como `Hecho` en `PLAN.md` con una nota corta.
 - No agregar tareas ni cambiar prioridades: proponerlas al Planificador vía "Solicitudes" al final de este archivo.
 
-## Reglas de contenido (obligatorias para ambos agentes)
+## Reglas de contenido (obligatorias para todos los agentes)
 
 - **NO inventar** marcas, resultados, métricas, testimonios, clientes, fechas, cargos ni proyectos.
 - Si falta información, usar placeholders entre corchetes: `[Agregar marca]`, `[Agregar resultado real]`.
@@ -36,17 +39,18 @@ public/assets/    imágenes (brands/, projects/<slug>/, margi/)
 
 ## División de tareas y propiedad de archivos
 
-Para evitar conflictos, **cada agente solo edita los archivos de su columna**. Si necesitas un cambio en
-un archivo del otro agente, déjalo anotado en la sección "Solicitudes" al final de este documento.
+Todos los archivos del repo son del equipo de Claude. Para evitar conflictos, **cada ejecutora solo edita los
+archivos de la tarea `P-xx` que le encargó el Planificador**; dos ejecutoras nunca tocan los mismos archivos a la vez.
+Las dos listas siguientes describen las áreas del proyecto, ya no una frontera entre agentes.
 
-### Claude — diseño, UI y contenido
+### Diseño, UI y contenido
 - `src/app/globals.css` (tokens de diseño)
 - `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/not-found.tsx`, `src/app/proyectos/[slug]/page.tsx`
 - `src/components/ui/*`, `src/components/layout/*`, `src/components/*.tsx`
 - `src/sections/**`
 - `src/data/**`, `src/lib/types.ts`, `src/lib/content.ts`, `src/lib/forms.ts`
 
-### Codex — ingeniería, SEO técnico, integraciones y QA
+### Ingeniería, SEO técnico, integraciones y QA (antes de Codex)
 1. **SEO técnico**
    - `src/app/sitemap.ts`: home + `/proyectos/<slug>` de `publishedProjects` (`src/data/projects.ts`).
    - `src/app/robots.ts`: permitir todo, apuntar al sitemap. Base URL: `site.url` (`src/data/site.ts`).
@@ -81,7 +85,7 @@ un archivo del otro agente, déjalo anotado en la sección "Solicitudes" al fina
 - [x] Codex: tareas 1–6
 - [x] Codex: QA final (7; hallazgos registrados en Solicitudes)
 
-## Notas para Codex
+## Notas de ingeniería (escritas para Codex; siguen vigentes)
 
 - `src/lib/seo.ts` y `src/components/analytics/Analytics.tsx` son stubs ya conectados en `layout.tsx` y en
   `proyectos/[slug]/page.tsx`; solo implementa su contenido respetando la firma.
