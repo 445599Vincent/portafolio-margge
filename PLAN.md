@@ -113,7 +113,7 @@ sería un cambio de configuración, no de código.
 | P-30 | Migración técnica en rama `migracion-cloudflare`: exportación estática, imágenes optimizadas en build, formulario a Formspree, `_headers`, docs | Codex · GPT-6-Sol · high | En curso — cambios sin commit en la rama; se cierra junto con P-33 |
 | P-31 | Cuentas Formspree + Cloudflare | Usuario | Cancelado — reemplazado por P-34 |
 | P-32 | Cambio definitivo a Cloudflare | Codex + Usuario | Cancelado — reemplazado por P-35 |
-| P-33 | Terminar P-30 y adaptarlo a Vercel (ver encargo abajo); commit y push de la **rama** (no `main`) | Codex · GPT-6-Sol · high | Pendiente |
+| P-33 | Terminar P-30 y adaptarlo a Vercel (ver encargo abajo); commit y push de la **rama** (no `main`) | Ejecutora · Opus (reasignada de Codex) | Pendiente — autorizada por el usuario el 2026-12-23 («Sí, haz P-33», relayado por la cabeza); se encarga al integrar P-47, en rama propia desde `work` y sin desplegar. `migracion-cloudflare` no tiene commits fuera de `work` (comprobado por la cabeza) |
 | P-34 | Crear formulario en Formspree; en Vercel (Hobby) importar el repo de GitHub y cargar las variables (ver checklist abajo) | Usuario | Pendiente |
 | P-35 | Cambio definitivo: verificar el preview de la rama en Vercel, merge a `main`, verificar `*.vercel.app` en producción, envío de prueba del formulario, desconectar Netlify del repo | Codex · GPT-6-Luna · low + Usuario | Bloqueado (P-33, P-34) |
 
