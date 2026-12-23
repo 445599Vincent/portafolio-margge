@@ -19,8 +19,8 @@ export function CaseResults({ results: all }: { results: ProjectResult[] }) {
           data-reveal
           style={{ "--reveal-delay": `${(i % 2) * 70}ms` } as CSSProperties}
           className={cn(
-            "flex min-w-0 flex-col items-start rounded-card-lg p-6 sm:p-9 sm:last:odd:col-span-2",
-            r.verified ? "on-color bg-terracotta" : "border-2 border-dashed border-ink/60",
+            "tile-hover flex min-w-0 flex-col items-start rounded-card-lg p-6 sm:p-9 sm:last:odd:col-span-2",
+            r.verified ? "on-color bg-terracotta raised:bg-peach" : "border-2 border-dashed border-ink/60 raised:bg-white",
           )}
         >
           <Content

@@ -2,13 +2,13 @@ import type { ReactNode } from "react";
 import { Content } from "@/components/ui/Content";
 import { cn, isHidden } from "@/lib/content";
 
-/** Color de la ficha. Los tintes declaran `data-surface="paper"`: comparten su texto y acentos. */
+/** Color de la ficha y, tras `raised:`, el que toma al responder al puntero o al foco. */
 const tones = {
-  sand: { surface: "paper", card: "on-light bg-tint-sand" },
-  clay: { surface: "paper", card: "on-light bg-tint-clay" },
-  blush: { surface: "paper", card: "on-light bg-tint-peach" },
-  peach: { surface: "peach", card: "on-color bg-peach" },
-  carbon: { surface: "carbon", card: "on-dark bg-carbon text-paper" },
+  sand: { surface: "sand", card: "on-light bg-tint-sand raised:bg-tint-clay" },
+  clay: { surface: "clay", card: "on-light bg-tint-clay raised:bg-tint-peach" },
+  blush: { surface: "clay", card: "on-light bg-tint-peach raised:bg-tint-clay" },
+  peach: { surface: "peach", card: "on-color bg-peach raised:bg-tint-peach" },
+  carbon: { surface: "carbon", card: "on-dark bg-carbon text-paper raised:bg-ink" },
 };
 
 type Props = {
@@ -33,7 +33,7 @@ export function CaseBlock({ label, text, children, id, tone, wide }: Props) {
       data-surface={tone ? tones[tone].surface : "paper"}
       className={cn(
         "min-w-0",
-        tone && ["rounded-card-lg p-6 sm:p-9 lg:p-10", tones[tone].card].join(" "),
+        tone && ["tile-hover rounded-card-lg p-6 sm:p-9 lg:p-10", tones[tone].card].join(" "),
         // Si el número de bloques visibles es impar, el último cierra la fila.
         !wide && "lg:last:odd:col-span-full",
         wide && "lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-12",

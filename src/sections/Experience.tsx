@@ -9,7 +9,7 @@ export function Experience() {
     <section
       id="experiencia"
       aria-labelledby="experiencia-title"
-      data-surface="paper"
+      data-surface="sand"
       className="bg-tint-sand py-20 sm:py-28 lg:py-32"
     >
       <div className="container-site">

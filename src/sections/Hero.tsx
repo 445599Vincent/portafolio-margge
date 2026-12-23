@@ -34,12 +34,13 @@ export function Hero() {
             <span className="text-peach">{rest.join(" ")}</span>
           </h1>
 
-          <div className="animate-fade-up mt-7 flex flex-wrap items-center gap-2.5" style={delay(80)}>
-            <p data-reveal-tag="" className="eyebrow rounded-pill bg-terracotta px-4 py-2.5 text-ink">
+          {/* Sin entrada propia: la etiqueta ya rebota y la ciudad aparece aparte. */}
+          <div className="mt-7 flex flex-wrap items-center gap-2.5">
+            <p data-reveal-tag="auto" className="eyebrow rounded-pill bg-terracotta px-4 py-2.5 text-ink">
               {site.title}
             </p>
             {!isHidden(site.contact.location) && (
-              <p className="eyebrow rounded-pill border border-paper/40 px-4 py-2.5">
+              <p className="eyebrow animate-fade-up rounded-pill border border-paper/40 px-4 py-2.5" style={delay(160)}>
                 <Content text={site.contact.location} />
               </p>
             )}
@@ -73,8 +74,8 @@ export function Hero() {
           </div>
           {highlight && !isHidden(highlight.value) && (
             <p
-              data-reveal-tag=""
-              className="absolute -bottom-5 left-3 flex size-32 flex-col items-center justify-center rounded-pill bg-terracotta text-center text-ink ring-8 ring-carbon sm:size-36 lg:-left-8"
+              data-reveal-tag="auto"
+              className="tag-badge absolute -bottom-5 left-3 flex size-32 flex-col items-center justify-center rounded-pill bg-terracotta text-center text-ink ring-8 ring-carbon sm:size-36 lg:-left-8"
             >
               <Content text={highlight.value} className="font-display text-5xl sm:text-6xl" />
               <span className="mt-1 max-w-[10ch] text-xs leading-tight font-bold">{highlight.label}</span>

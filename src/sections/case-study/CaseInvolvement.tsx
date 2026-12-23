@@ -34,7 +34,7 @@ export function CaseInvolvement({ project }: { project: Project }) {
 
         <div className="mt-10 flex flex-col gap-4 sm:mt-14 lg:flex-row lg:gap-5">
           {hasCollaboration && (
-            <div className="on-light min-w-0 flex-1 rounded-card-lg bg-paper p-6 text-ink sm:p-9" data-reveal>
+            <div className="on-light min-w-0 flex-1 tile-hover rounded-card-lg bg-paper raised:bg-white p-6 text-ink sm:p-9" data-reveal>
               <h3 className="font-bold text-muted">Colaboración con la marca</h3>
               <Content text={brand.name} as="p" className="font-display mt-6 text-3xl wrap-break-word sm:text-4xl" />
               <Content text={collaboration} as="p" className="mt-4 text-lg leading-relaxed" />
@@ -42,7 +42,7 @@ export function CaseInvolvement({ project }: { project: Project }) {
           )}
 
           {responsibleFor.length > 0 && (
-            <div className="on-color min-w-0 flex-[1.7] rounded-card-lg bg-peach p-6 text-ink sm:p-9" data-reveal>
+            <div className="on-color min-w-0 flex-[1.7] tile-hover rounded-card-lg bg-peach raised:bg-tint-peach p-6 text-ink sm:p-9" data-reveal>
               <h3 className="font-display text-3xl text-balance sm:text-4xl">
                 Responsabilidad directa de {site.shortName}
               </h3>
@@ -60,7 +60,7 @@ export function CaseInvolvement({ project }: { project: Project }) {
 
         {teamContributions.length > 0 && (
           <div
-            className="mt-4 grid gap-6 rounded-card-lg border border-paper/45 p-6 sm:p-9 lg:mt-5 lg:grid-cols-[1fr_1.7fr] lg:gap-14"
+            className="tile-hover mt-4 grid gap-6 rounded-card-lg border border-paper/45 p-6 raised:bg-ink sm:p-9 lg:mt-5 lg:grid-cols-[1fr_1.7fr] lg:gap-14"
             data-reveal
           >
             <div>

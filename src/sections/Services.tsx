@@ -38,9 +38,9 @@ export function Services() {
           >
             <Link
               href="/#contacto"
-              className="group tile-hover flex h-full min-h-60 flex-col justify-between gap-8 rounded-card-lg bg-terracotta p-6 text-ink hover:bg-ink hover:text-peach sm:p-7"
+              className="group tile-hover flex h-full min-h-60 flex-col justify-between gap-8 rounded-card-lg bg-terracotta p-6 text-ink raised:bg-ink raised:text-peach sm:p-7"
             >
-              <span className="flex size-11 items-center justify-center self-end rounded-pill bg-ink text-peach transition-colors duration-500 group-hover:bg-peach group-hover:text-ink">
+              <span className="flex size-11 items-center justify-center self-end rounded-pill bg-ink text-peach transition-colors duration-500 group-hover:bg-peach group-hover:text-ink group-focus-visible:bg-peach group-focus-visible:text-ink group-active:bg-peach group-active:text-ink">
                 <ArrowRight className="size-5" />
               </span>
               <span className="font-display text-4xl text-balance sm:text-5xl lg:text-4xl xl:text-5xl">

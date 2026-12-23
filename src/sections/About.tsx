@@ -57,8 +57,8 @@ export function About() {
                   <div
                     key={s.label}
                     className={cn(
-                      "flex min-w-0 flex-col justify-end rounded-card p-5 sm:p-6",
-                      i === 0 ? "on-dark bg-carbon text-paper" : "on-light bg-paper text-ink",
+                      "tile-hover flex min-w-0 flex-col justify-end rounded-card p-5 sm:p-6",
+                      i === 0 ? "on-dark bg-carbon text-paper raised:bg-ink" : "on-light bg-paper text-ink raised:bg-white",
                       i === 0 && stats.length % 2 === 1 && "max-sm:col-span-2",
                     )}
                     data-reveal

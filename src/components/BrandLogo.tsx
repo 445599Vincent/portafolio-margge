@@ -5,7 +5,7 @@ import { Content } from "./ui/Content";
 /** Ficha de marca: logo en escala de grises (a color en hover); si no hay logo, muestra el nombre. */
 export function BrandLogo({ brand }: { brand: Brand }) {
   return (
-    <div className="group flex h-36 items-center justify-center rounded-card bg-white px-5 transition-colors duration-500 hover:bg-tint-peach sm:h-44">
+    <div className="group tile-hover flex h-36 items-center justify-center rounded-card bg-white px-5 raised:bg-tint-peach sm:h-44">
       {brand.logo ? (
         <Image
           src={brand.logo}

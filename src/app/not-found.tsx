@@ -9,7 +9,7 @@ export default function NotFound() {
       className="on-color flex min-h-svh flex-col justify-center bg-peach pt-32 pb-20 text-ink"
     >
       <div className="container-site">
-        <p className="eyebrow inline-flex rounded-pill bg-ink px-4 py-2 text-peach" data-reveal-tag>
+        <p className="eyebrow inline-flex rounded-pill bg-ink px-4 py-2 text-peach" data-reveal-tag="auto">
           Error 404
         </p>
         <h1 id="error-title" className="font-display mt-6 text-[clamp(3.5rem,14vw,11rem)] text-balance">

@@ -161,19 +161,24 @@
   }
 }
 
-/* ——— Reveal al hacer scroll (solo si hay JS; respeta reduced-motion) ——— */
-html.js [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition:
-    opacity 0.9s var(--ease-out-soft),
-    transform 0.9s var(--ease-out-soft);
-  transition-delay: var(--reveal-delay, 0ms);
-}
+/* ——— Aparición al entrar en pantalla (solo con JS y sin preferencia de movimiento reducido) ——— */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.7s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
 
-html.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
+  .animate-fade-up {
+    animation: fade-up 0.7s var(--ease-out-soft) both;
+  }
 }
 
 @keyframes fade-up {
@@ -187,23 +192,17 @@ html.js [data-reveal].is-visible {
   }
 }
 
-.animate-fade-up {
-  animation: fade-up 0.7s var(--ease-out-soft) both;
-}
-
+/*
+ * Movimiento reducido: todo cambia al instante. Se anula la transición entera (no solo se acorta):
+ * con una duración mínima, propiedades heredadas como `font-size` también transicionan al redimensionar.
+ */
 @media (prefers-reduced-motion: reduce) {
-  html.js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .animate-fade-up {
-    animation: none;
-  }
   *,
   *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
+  *::after,
+  *::details-content {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -235,20 +234,170 @@ html.js [data-reveal].is-visible {
   }
 }
 
-/* P-43 */
-/* Ficha con respuesta al puntero: cambio de color y elevación ligera (sin desplazarse con movimiento reducido). */
-@utility tile-hover {
-  transition-property: background-color, color, translate, box-shadow;
-  transition-duration: 0.5s;
-  transition-timing-function: var(--ease-out-soft);
+/* P-46 */
+/*
+ * Fichas: única fuente de su respuesta (curva, duración y elevación). Responden al puntero, al foco de
+ * teclado (propio o de un enlace interior) y a la pulsación. El color activo se indica con `raised:`,
+ * p. ej. `tile-hover bg-peach raised:bg-tint-peach`.
+ */
+@custom-variant raised {
   @media (hover: hover) {
     &:hover {
-      box-shadow: 0 24px 48px -24px rgb(31 28 25 / 0.55);
+      @slot;
     }
   }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    &:hover {
+  &:focus-visible,
+  &:has(:focus-visible),
+  &:active {
+    @slot;
+  }
+}
+
+@utility tile-hover {
+  transition:
+    background-color 0.5s var(--ease-out-soft),
+    color 0.5s var(--ease-out-soft),
+    translate 0.5s var(--ease-out-soft),
+    box-shadow 0.5s var(--ease-out-soft);
+  @variant raised {
+    box-shadow: 0 24px 48px -24px rgb(31 28 25 / 0.55);
+    @media (prefers-reduced-motion: no-preference) {
       translate: 0 -0.375rem;
     }
+  }
+  /* Al pulsar, la ficha se asienta. */
+  &:active {
+    box-shadow: 0 10px 20px -14px rgb(31 28 25 / 0.55);
+    transition-duration: 0.15s;
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 0 -0.125rem;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Fichas que además aparecen con `data-reveal`: la entrada usa `transform`; la elevación, `translate`. */
+  html.js [data-reveal].tile-hover {
+    transition:
+      opacity 0.7s var(--ease-out-soft) var(--reveal-delay, 0ms),
+      transform 0.7s var(--ease-out-soft) var(--reveal-delay, 0ms),
+      background-color 0.5s var(--ease-out-soft),
+      color 0.5s var(--ease-out-soft),
+      translate 0.5s var(--ease-out-soft),
+      box-shadow 0.5s var(--ease-out-soft);
+  }
+
+  /*
+   * Etiquetas: entran con un rebote corto, escalonado dentro de su grupo. RevealObserver añade
+   * `is-visible` al verlas; con `data-reveal-tag="auto"` (primera pantalla) entran al cargar.
+   */
+  html.js [data-reveal-tag]:not(.is-visible, [data-reveal-tag="auto"]) {
+    opacity: 0;
+  }
+  html.js [data-reveal-tag]:is(.is-visible, [data-reveal-tag="auto"]) {
+    animation: tag-pop 0.55s calc(var(--tag-delay, 0ms) + var(--tag-step, 0ms)) backwards;
+  }
+  /* Dentro de una ficha que aparece, esperan a que esta se vea. */
+  html.js [data-reveal] [data-reveal-tag] {
+    --tag-delay: calc(var(--reveal-delay, 0ms) + 220ms);
+  }
+  [data-reveal-tag]:nth-child(2) {
+    --tag-step: 80ms;
+  }
+  [data-reveal-tag]:nth-child(3) {
+    --tag-step: 160ms;
+  }
+  [data-reveal-tag]:nth-child(4) {
+    --tag-step: 240ms;
+  }
+  [data-reveal-tag]:nth-child(n + 5) {
+    --tag-step: 320ms;
+  }
+
+  /* Insignia «+5»: el mismo rebote con un giro que se asienta, una sola vez. */
+  html.js [data-reveal-tag="auto"].tag-badge {
+    --tag-delay: 350ms;
+    animation-name: badge-pop;
+    animation-duration: 0.9s;
+  }
+
+  /*
+   * Cambio de fondo entre bandas. RevealObserver marca las que aún no se ven (`waiting`): toman el color
+   * de la banda anterior y ocultan su contenido. Al entrar (`changing`), el fondo se funde a su propio
+   * color; solo cuando termina (`done`) aparece el contenido, así que ningún texto se lee sobre un color
+   * intermedio. Sin JS no hay marca y cada banda conserva su fondo.
+   */
+  [data-band="waiting"] {
+    background-color: var(--band-from);
+  }
+  [data-band="changing"] {
+    transition: background-color 0.4s ease-in-out;
+  }
+  [data-band="waiting"] > *,
+  [data-band="changing"] > * {
+    opacity: 0;
+  }
+  [data-band="done"] > * {
+    transition: opacity 0.3s ease-out;
+  }
+}
+
+@keyframes tag-pop {
+  0% {
+    opacity: 0;
+    scale: 0.5;
+    translate: 0 0.75rem;
+    animation-timing-function: ease-out;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.12;
+    translate: 0 -0.2rem;
+    animation-timing-function: ease-in-out;
+  }
+  75% {
+    scale: 0.96;
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes badge-pop {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+    rotate: -24deg;
+    animation-timing-function: ease-out;
+  }
+  40% {
+    opacity: 1;
+    scale: 1.1;
+    rotate: 8deg;
+    animation-timing-function: ease-in-out;
+  }
+  65% {
+    scale: 0.97;
+    rotate: -4deg;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+/* Al imprimir no hay scroll que revele nada: todo visible y con su fondo. */
+@media print {
+  html.js [data-reveal],
+  html.js [data-reveal-tag][data-reveal-tag],
+  [data-band] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-band="waiting"] {
+    background-color: revert-layer;
   }
 }

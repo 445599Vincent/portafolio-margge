@@ -9,7 +9,7 @@ const relationLabel: Record<Testimonial["relation"], string> = {
 
 export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <figure className="on-light tile-hover flex h-full flex-col rounded-card-lg bg-paper p-6 text-ink hover:bg-white sm:p-9">
+    <figure className="on-light tile-hover flex h-full flex-col rounded-card-lg bg-paper p-6 text-ink raised:bg-white sm:p-9">
       <span aria-hidden className="font-display h-12 text-8xl leading-none text-terracotta sm:text-9xl">
         “
       </span>

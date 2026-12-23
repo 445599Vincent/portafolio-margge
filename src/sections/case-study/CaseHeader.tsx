@@ -13,7 +13,7 @@ const posters: Record<string, string> = {
   carbon: "on-color bg-peach text-ink",
   peach: "on-dark bg-carbon text-peach",
   terracotta: "on-dark bg-ink text-peach",
-  paper: "on-color bg-terracotta text-ink",
+  clay: "on-color bg-terracotta text-ink",
   ink: "on-color bg-terracotta text-ink",
 };
 
@@ -39,12 +39,12 @@ export function CaseHeader({ project }: { project: Project }) {
           Volver a proyectos
         </Link>
 
-        <ul className="animate-fade-up mt-12 flex flex-wrap gap-2 text-sm font-bold sm:mt-16">
-          <li data-reveal-tag="" className={cn("rounded-pill px-4 py-1.5", surface.action)}>
+        <ul className="mt-12 flex flex-wrap gap-2 text-sm font-bold sm:mt-16">
+          <li data-reveal-tag="auto" className={cn("rounded-pill px-4 py-1.5", surface.action)}>
             Caso de estudio
           </li>
           {project.categories.map((c) => (
-            <li key={c} data-reveal-tag="" className="rounded-pill border border-current/45 px-4 py-1.5">
+            <li key={c} data-reveal-tag="auto" className="rounded-pill border border-current/45 px-4 py-1.5">
               {getCategoryLabel(c)}
             </li>
           ))}
@@ -62,7 +62,7 @@ export function CaseHeader({ project }: { project: Project }) {
         {meta.length > 0 && (
           <dl className="on-light mt-12 flex flex-wrap gap-3 text-ink">
             {meta.map((m) => (
-              <div key={m.label} className="min-w-0 flex-1 basis-36 rounded-card bg-paper p-5 sm:basis-44">
+              <div key={m.label} className="min-w-0 flex-1 tile-hover basis-36 rounded-card bg-paper p-5 raised:bg-white sm:basis-44">
                 <dt className="text-sm text-muted">{m.label}</dt>
                 <Content text={m.value} as="dd" className="mt-2 leading-snug font-bold wrap-break-word" />
               </div>

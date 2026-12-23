@@ -18,7 +18,7 @@ export function ExperienceItem({ entry }: { entry: ExperienceEntry }) {
 
   return (
     <li data-reveal>
-      <div className="on-light tile-hover grid gap-8 rounded-card-lg bg-paper p-6 hover:bg-white sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-12 lg:p-10">
+      <div className="on-light tile-hover grid gap-8 rounded-card-lg bg-paper p-6 raised:bg-white sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] md:gap-12 lg:p-10">
         <div>
           <div className="flex flex-wrap gap-2">
             <p data-reveal-tag="" className="on-dark rounded-pill bg-carbon px-4 py-1.5 text-sm font-bold text-paper">

@@ -14,35 +14,35 @@ export const projectSurfaces = [
   {
     name: "carbon",
     card: "on-dark bg-carbon text-paper",
-    hover: "hover:bg-ink",
+    hover: "raised:bg-ink",
     number: "text-peach",
     action: "bg-peach text-ink",
   },
   {
     name: "peach",
     card: "on-color bg-peach text-ink",
-    hover: "hover:bg-tint-peach",
+    hover: "raised:bg-tint-peach",
     number: "text-terracotta",
     action: "bg-ink text-peach",
   },
   {
     name: "terracotta",
     card: "on-color bg-terracotta text-ink",
-    hover: "hover:bg-peach",
+    hover: "raised:bg-peach",
     number: "text-ink",
     action: "bg-ink text-paper",
   },
   {
-    name: "paper",
+    name: "clay",
     card: "on-color bg-tint-clay text-ink",
-    hover: "hover:bg-peach",
+    hover: "raised:bg-peach",
     number: "text-terracotta",
     action: "bg-ink text-paper",
   },
   {
     name: "ink",
     card: "on-dark bg-ink text-paper",
-    hover: "hover:bg-carbon",
+    hover: "raised:bg-carbon",
     number: "text-terracotta",
     action: "bg-terracotta text-ink",
   },
@@ -64,8 +64,7 @@ export function ProjectCard({ project, index, large, className }: Props) {
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-card-lg transition-[background-color,translate,box-shadow] duration-500 ease-(--ease-out-soft)",
-        "hover:shadow-[0_24px_48px_-24px_rgb(31_28_25/0.55)] motion-safe:hover:-translate-y-1.5",
+        "group relative flex h-full flex-col overflow-hidden tile-hover rounded-card-lg",
         // El enlace cubre toda la ficha: el foco se dibuja alrededor de ella.
         "has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-accent",
         surface.card,

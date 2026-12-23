@@ -27,7 +27,7 @@ export function Process() {
               data-reveal
               style={{ "--reveal-delay": `${(i % 3) * 90}ms` } as CSSProperties}
             >
-              <div className="group tile-hover h-full rounded-card-lg bg-ink p-6 sm:p-8">
+              <div className="group tile-hover h-full rounded-card-lg bg-ink raised:bg-[color-mix(in_oklab,var(--color-terracotta)_22%,var(--color-ink))] p-6 sm:p-8">
                 <span className="font-display block text-7xl text-peach transition-colors duration-500 group-hover:text-terracotta sm:text-8xl">
                   {String(i + 1).padStart(2, "0")}
                 </span>

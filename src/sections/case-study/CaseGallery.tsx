@@ -19,7 +19,7 @@ export function CaseGallery({ items: all }: { items: Media[] }) {
   return (
     <section
       aria-labelledby="galeria-title"
-      data-surface="paper"
+      data-surface="sand"
       className="on-light bg-tint-sand py-16 text-ink sm:py-24"
     >
       <div className="container-site">

@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: Props) {
       <CaseHeader project={project} />
 
       {/* Las bandas solo tienen alto si contienen algún bloque visible. */}
-      <div className={band}>
+      <div data-surface="paper" className={band}>
         <div className="container-site grid gap-4 lg:grid-cols-2 lg:gap-5">
           <CaseBlock id="contexto" label="Contexto" text={project.context} tone="sand" />
           <CaseBlock id="objetivo" label="Objetivo" text={project.objective} tone="peach" />
@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <CaseInvolvement project={project} />
 
-      <div className={band}>
+      <div data-surface="paper" className={band}>
         <div className="container-site grid gap-16 sm:gap-20">
           <CaseBlock id="ejecucion" label="Ejecución" text={project.execution} tone="blush" wide>
             {visibleTexts(project.deliverables).length > 0 && (

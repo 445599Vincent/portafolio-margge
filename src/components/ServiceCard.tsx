@@ -9,10 +9,10 @@ type Props = { service: Service; index: number };
 
 /** Colores que se alternan. Son cuatro para que no coincidan vecinas en dos ni en tres columnas. */
 const surfaces = [
-  "on-color bg-tint-clay text-ink hover:bg-tint-peach",
-  "on-dark bg-carbon text-paper hover:bg-ink",
-  "on-color bg-peach text-ink hover:bg-tint-peach",
-  "on-color bg-tint-sand text-ink hover:bg-tint-clay",
+  "on-color bg-tint-clay text-ink raised:bg-tint-peach",
+  "on-dark bg-carbon text-paper raised:bg-ink",
+  "on-color bg-peach text-ink raised:bg-tint-peach",
+  "on-color bg-tint-sand text-ink raised:bg-tint-clay",
 ];
 
 /** Servicio en una ficha expandible: <details> nativo, accesible y funcional sin JavaScript. */
