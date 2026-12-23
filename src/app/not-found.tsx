@@ -3,19 +3,31 @@ import { sectionVisible } from "@/data/sections";
 
 export default function NotFound() {
   return (
-    <section className="container-site flex min-h-[80svh] flex-col justify-center pt-28">
-      <p className="eyebrow text-accent">Error 404</p>
-      <h1 className="font-display mt-6 text-6xl sm:text-8xl">Esta página no existe.</h1>
-      <p className="mt-6 max-w-md text-lg text-muted">
-        Es posible que el enlace haya cambiado. Puedes volver al inicio{sectionVisible.proyectos && " o explorar los proyectos"}.
-      </p>
-      <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-        <ButtonLink href="/">Volver al inicio</ButtonLink>
-        {sectionVisible.proyectos && (
-          <ButtonLink href="/#proyectos" variant="secondary" arrow={false}>
-            Ver proyectos
+    <section
+      aria-labelledby="error-title"
+      data-surface="peach"
+      className="on-color flex min-h-svh flex-col justify-center bg-peach pt-32 pb-20 text-ink"
+    >
+      <div className="container-site">
+        <p className="eyebrow inline-flex rounded-pill bg-ink px-4 py-2 text-peach" data-reveal-tag>
+          Error 404
+        </p>
+        <h1 id="error-title" className="font-display mt-6 text-[clamp(3.5rem,14vw,11rem)] text-balance">
+          Esta página no existe.
+        </h1>
+        <p className="mt-8 max-w-md text-lg leading-relaxed sm:text-xl">
+          Es posible que el enlace haya cambiado. Puedes volver al inicio{sectionVisible.proyectos && " o explorar los proyectos"}.
+        </p>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href="/" variant="on-peach">
+            Volver al inicio
           </ButtonLink>
-        )}
+          {sectionVisible.proyectos && (
+            <ButtonLink href="/#proyectos" variant="secondary" arrow={false}>
+              Ver proyectos
+            </ButtonLink>
+          )}
+        </div>
       </div>
     </section>
   );

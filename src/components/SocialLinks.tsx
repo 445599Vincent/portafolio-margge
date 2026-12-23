@@ -19,7 +19,7 @@ type Props = {
 /**
  * Enlaces de contacto/redes desde site.ts.
  * Los canales aún no configurados se muestran como placeholder (sin enlace) y en producción
- * se omiten. Si no queda ningún canal, no se renderiza nada.
+ * se omiten. Heredan el color del contenedor. Si no queda ningún canal, no se renderiza nada.
  */
 export function SocialLinks({ className, showLabel = true, only }: Props) {
   const channels = getContactChannels().filter((c) => !only || only.includes(c.id));
@@ -30,9 +30,11 @@ export function SocialLinks({ className, showLabel = true, only }: Props) {
         const Icon = icons[c.id];
         const inner = (
           <>
-            <Icon className="size-[18px] shrink-0" />
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-pill border border-current">
+              <Icon className="size-[18px]" />
+            </span>
             {showLabel ? (
-              <span className={c.href ? undefined : "ph"}>{c.display}</span>
+              <span className={c.href ? "decoration-2 underline-offset-4 group-hover:underline" : "ph"}>{c.display}</span>
             ) : (
               <span className="sr-only">{c.label}</span>
             )}
@@ -45,12 +47,12 @@ export function SocialLinks({ className, showLabel = true, only }: Props) {
                 href={c.href}
                 target={c.id === "email" ? undefined : "_blank"}
                 rel={c.id === "email" ? undefined : "noopener noreferrer"}
-                className="inline-flex min-h-11 items-center gap-2.5 text-sm opacity-80 transition-opacity hover:opacity-100"
+                className="group inline-flex min-h-11 items-center gap-3 rounded-pill text-base font-medium"
               >
                 {inner}
               </a>
             ) : (
-              <span className="inline-flex min-h-11 items-center gap-2.5 text-sm" title="Pendiente de configurar en src/data/site.ts">
+              <span className="inline-flex min-h-11 items-center gap-3 text-base" title="Pendiente de configurar en src/data/site.ts">
                 {inner}
               </span>
             )}

@@ -20,6 +20,7 @@ import {
   type ContactPrefill,
 } from "@/lib/contact-prefill";
 import { setSearchParam, useSearchParam } from "@/lib/use-search-param";
+import { buttonClasses } from "@/components/ui/ButtonLink";
 import { ArrowRight } from "@/components/ui/Icons";
 
 type Status = "idle" | "sending" | "success" | "error" | "not-connected";
@@ -29,8 +30,9 @@ const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
 const usesNetlifyFallback = formProvider === "netlify";
 const nativeFormAction = formProvider === "formspree" && formEndpoint ? formEndpoint : "/__forms.html";
 
+// Sin `outline-none`: el foco usa el anillo global, además del borde en tinta.
 const fieldBase =
-  "mt-2 block w-full rounded-none border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-base text-ink transition-colors duration-300 placeholder:text-muted focus:border-ink focus:outline-none focus:ring-0 aria-[invalid=true]:border-red-700";
+  "mt-2 block min-h-12 w-full rounded-2xl border border-ink/60 bg-paper px-4 py-3 text-base text-ink transition-colors duration-300 placeholder:text-muted hover:border-ink focus:border-ink focus:bg-white aria-[invalid=true]:border-red-700 aria-[invalid=true]:bg-red-50";
 
 type Props = {
   /** slug → título de los proyectos publicados (null si el título aún es provisional). */
@@ -126,12 +128,12 @@ export function ContactForm({ projectTitles }: Props) {
 
   if (status === "success") {
     return (
-      <div className="border-t border-ink pt-10" role="status">
-        <p className="font-display text-4xl sm:text-5xl">{contactContent.successMessage}</p>
+      <div className="py-6 sm:py-10" role="status">
+        <p className="font-display text-4xl text-balance sm:text-5xl">{contactContent.successMessage}</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-8 text-sm underline underline-offset-4 hover:text-accent"
+          className={buttonClasses("secondary", "mt-8")}
         >
           Enviar otro mensaje
         </button>
@@ -147,7 +149,7 @@ export function ContactForm({ projectTitles }: Props) {
       action={nativeFormAction}
       noValidate
       onSubmit={onSubmit}
-      className="grid gap-8 sm:grid-cols-2"
+      className="grid gap-6 sm:grid-cols-2"
       aria-describedby="form-note"
     >
       {usesNetlifyFallback && <input type="hidden" name="form-name" value={FORM_NAME} />}
@@ -213,7 +215,7 @@ export function ContactForm({ projectTitles }: Props) {
             onBlur={() => blur("projectType")}
             aria-invalid={!!err("projectType")}
             aria-describedby={err("projectType") ? "projectType-error" : undefined}
-            className={cn(fieldBase, "appearance-none pr-8", !values.projectType && "text-muted")}
+            className={cn(fieldBase, "appearance-none pr-11", !values.projectType && "text-muted")}
           >
             <option value="" disabled>
               Selecciona una opción
@@ -224,7 +226,7 @@ export function ContactForm({ projectTitles }: Props) {
               </option>
             ))}
           </select>
-          <span aria-hidden className="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2 text-muted">
+          <span aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink">
             ↓
           </span>
         </div>
@@ -242,27 +244,27 @@ export function ContactForm({ projectTitles }: Props) {
           aria-invalid={!!err("message")}
           aria-describedby={err("message") ? "message-error" : undefined}
           placeholder="Cuéntame sobre tu marca, tus objetivos y plazos."
-          className={cn(fieldBase, "resize-y")}
+          className={cn(fieldBase, "min-h-36 resize-y")}
         />
       </Field>
 
       <div className="flex flex-col gap-5 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p id="form-note" className="text-xs text-muted">
+        <p id="form-note" className="text-sm text-muted">
           Los campos marcados con * son obligatorios.
         </p>
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-ink px-8 text-sm font-medium text-paper transition-colors duration-300 hover:bg-accent disabled:opacity-60"
+          className="group inline-flex min-h-14 shrink-0 items-center justify-center gap-3 rounded-pill bg-ink px-8 text-base font-bold text-paper transition-colors duration-300 enabled:hover:bg-terracotta enabled:hover:text-ink disabled:cursor-wait disabled:bg-carbon"
         >
           {status === "sending" ? "Enviando…" : "Enviar mensaje"}
-          <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          <ArrowRight className="size-4 transition-transform duration-300 group-enabled:group-hover:translate-x-1" />
         </button>
       </div>
 
-      <div aria-live="polite" className="sm:col-span-2">
+      <div aria-live="polite" className="empty:absolute sm:col-span-2">
         {status === "error" && (
-          <p className="border-l-2 border-red-700 pl-4 text-sm text-red-800">
+          <p className="rounded-2xl border-2 border-red-700 bg-red-50 px-5 py-4 text-red-800">
             No se pudo enviar el mensaje. Inténtalo de nuevo
             {site.contact.email ? (
               <>
@@ -276,7 +278,7 @@ export function ContactForm({ projectTitles }: Props) {
           </p>
         )}
         {status === "not-connected" && (
-          <p className="border-l-2 border-accent pl-4 text-sm text-ink/80">
+          <p className="rounded-2xl border-2 border-ink bg-tint-peach px-5 py-4 text-ink">
             El envío del formulario aún no está configurado.{" "}
             {mailto ? (
               <a href={mailto} className="font-medium underline underline-offset-4">
@@ -311,16 +313,16 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={id} className="flex items-baseline justify-between text-sm font-medium">
+      <label htmlFor={id} className="flex items-baseline justify-between text-[0.95rem] font-bold">
         <span>
           {label}
           {required && <span aria-hidden className="text-accent"> *</span>}
         </span>
-        {hint && <span className="text-xs font-normal text-muted">{hint}</span>}
+        {hint && <span className="text-sm font-normal text-muted">{hint}</span>}
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-sm text-red-800">
+        <p id={`${id}-error`} className="mt-2 text-sm font-medium text-red-800">
           {error}
         </p>
       )}
