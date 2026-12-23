@@ -177,8 +177,8 @@ Fichas con radio 24–28 px, botones y etiquetas en píldora, retrato en arco.
 | P-40 | Base visual: tokens, tipografías con `next/font`, utilidades (`font-display`, `eyebrow`, `.ph`), botones y títulos de sección. El sitio debe quedar coherente aunque las secciones aún tengan la composición anterior | `globals.css`, `layout.tsx`, `components/ui/*` | Ejecutora · Opus | — | Verificado — integrada en `work` (`1c482f4`). Acento de texto `#8f3413` (terracota oscurecida) pendiente de visto bueno del usuario |
 | P-41 | Navbar (píldoras, menú móvil) + Hero (nombre como titular, etiqueta de cargo, retrato en arco sobre durazno, insignia «+5») | `components/layout/Navbar.tsx`, `sections/Hero.tsx` | Ejecutora · Opus | P-40 | Verificado — integrada en `work` (`50c2b1e`). A revisar por el usuario: barra siempre en píldora de tinta; el durazno enmarca la foto (para recortarla sobre durazno hace falta PNG transparente) |
 | P-42 | Proyectos en mosaico (destacada 2×2 + fichas de color e imagen; las fichas sin imagen se ven terminadas) conservando el filtro `?categoria=`; fila de marcas | `sections/Projects.tsx`, `ProjectsGallery.tsx`, `Brands.tsx`, `components/ProjectCard.tsx`, `BrandLogo.tsx` | Ejecutora · Opus | P-40 | Verificado — integrada en `work` (`4a99527`). A revisar por el usuario: la primera ficha visible es siempre la grande (`featured` ya no influye); las fichas pequeñas no muestran resumen ni tipo de proyecto |
-| P-43 | Sobre mí (fondo durazno, cifras en fichas), Servicios (mosaico; mantener `<details>` y `ServiceCta`), Metodología (6 pasos sobre carbón), Experiencia, Testimonios | `sections/About.tsx`, `Services.tsx`, `Process.tsx`, `Experience.tsx`, `Testimonials.tsx`, `components/ServiceCard.tsx`, `ExperienceItem.tsx`, `TestimonialCard.tsx` | Ejecutora · Sonnet | P-40 | En curso — ejecutora `p40-base-visual` (Opus, única disponible), rama `p43-secciones` |
-| P-44 | Contacto (fondo tinta, formulario en ficha blanca), CTA final, Footer, 404 | `sections/Contact.tsx`, `ContactForm.tsx` (sin cambiar su lógica), `FinalCTA.tsx`, `components/CTA.tsx`, `SocialLinks.tsx`, `layout/Footer.tsx`, `app/not-found.tsx` | Ejecutora · Sonnet | P-40 | Pendiente |
+| P-43 | Sobre mí (fondo durazno, cifras en fichas), Servicios (mosaico; mantener `<details>` y `ServiceCta`), Metodología (6 pasos sobre carbón), Experiencia, Testimonios | `sections/About.tsx`, `Services.tsx`, `Process.tsx`, `Experience.tsx`, `Testimonials.tsx`, `components/ServiceCard.tsx`, `ExperienceItem.tsx`, `TestimonialCard.tsx` | Ejecutora · Sonnet | P-40 | Verificado — integrada en `work` (`dd3f2b3`), hecha por la ejecutora Opus. A revisar por el usuario: «Cuéntame tu proyecto» pasa a ser la ficha terracota que cierra Servicios; Experiencia sobre tinte arena; Testimonios sin ver renderizado en su versión final (no hay testimonios aprobados) |
+| P-44 | Contacto (fondo tinta, formulario en ficha blanca), CTA final, Footer, 404 | `sections/Contact.tsx`, `ContactForm.tsx` (sin cambiar su lógica), `FinalCTA.tsx`, `components/CTA.tsx`, `SocialLinks.tsx`, `layout/Footer.tsx`, `app/not-found.tsx` | Ejecutora · Sonnet | P-40 | En curso — ejecutora `p40-base-visual` (Opus), rama `p44-contacto` |
 | P-45 | Caso de estudio en el nuevo lenguaje. Sin maqueta: la ejecutora propone y manda capturas antes de cerrar | `sections/case-study/*`, `app/proyectos/[slug]/page.tsx` | Ejecutora · Opus | P-41, P-42 | Pendiente |
 | P-46 | Movimiento moderado: elevación y cambio de color en fichas, entrada de etiquetas, cambio de fondo entre secciones; solo CSS o JS mínimo | `globals.css`, `components/ui/RevealObserver.tsx` y lo imprescindible | Ejecutora · Opus | P-41 a P-45 | Pendiente |
 | P-47 | Imágenes sociales e icono a la nueva paleta y tipografía; re-QA final (360 px, consola, Lighthouse ≥ 95) | `app/opengraph-image.tsx`, `twitter-image.tsx`, `icon.svg` | Codex · GPT-6-Sol · medium | P-46 | Pendiente |
@@ -205,7 +205,7 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
 
 | Ejecutora (sesión) | Rama / worktree | Modelo | Estado | Reutilizable para |
 |---|---|---|---|---|
-| `p40-base-visual` (`local_f97f31d4…`) | worktree `.claude/worktrees/p40-base-visual-1fb309`; una rama por entrega (`p41-navbar-hero`, …) | Opus | P-43 en curso | Única ejecutora disponible: recibe P-42, P-43, P-44, P-45 y P-46 en serie |
+| `p40-base-visual` (`local_f97f31d4…`) | worktree `.claude/worktrees/p40-base-visual-1fb309`; una rama por entrega (`p41-navbar-hero`, …) | Opus | P-44 en curso | Única ejecutora disponible: recibe P-42, P-43, P-44, P-45 y P-46 en serie |
 
 #### Bitácora del rediseño
 
@@ -224,6 +224,11 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
 - 2026-12-23 01:45: **P-42 aceptada e integrada** (`4a99527`). Auditoría: solo sus 5 archivos; `npm run check` OK (5/5);
   headless propio en `/` y `/?categoria=estrategia`: sin scroll a 360 px, consola limpia, sin JS y movimiento reducido
   correctos. Capturas: `.capturas/P-42/` (6 + `auditoria/`). P-43 encargada a la misma ejecutora (rama `p43-secciones`).
+- 2026-12-23 02:30: **P-43 aceptada e integrada** (`dd3f2b3`). Auditoría: 10 archivos (los suyos + bloque `/* P-43 */` en
+  `globals.css`); `src/data`, `src/lib`, pruebas y dependencias intactos (sin testimonio de prueba); `npm run check` OK
+  (5/5); headless propio con y sin placeholders: sin scroll a 360 px, consola limpia, 8 `<details>` visibles sin JS,
+  movimiento reducido correcto. Capturas: `.capturas/P-43/` (10 + `auditoria/` y `auditoria-produccion/`).
+  P-44 encargada a la misma ejecutora (rama `p44-contacto`).
 - **Aparcado 1 — lanzar ejecutoras nuevas:** el modo automático de permisos bloqueó `start_session` para P-42 y P-43
   (dos intentos, sin regla nombrada). La planificadora no lo rodea. Mientras el usuario no lo apruebe, las entregas van
   **en serie** a la única ejecutora existente: P-41 → P-42 → P-43 → P-44 → P-45 → P-46.
