@@ -230,6 +230,30 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
 >
 > Reporte corto: rama, commit, archivos, resultado de `npm run check`, pares de contraste, capturas, pendientes.
 
+#### Encargo P-47 (pegar a Codex cuando P-46 esté integrada en `work`)
+
+> P-47 · Codex · GPT-6-Sol · `medium`. Rama nueva `p47-social` desde `work` (no desde `main` ni desde
+> `migracion-cloudflare`); antes, `git status` limpio. El rediseño «Carbón y terracota» (sección E de `PLAN.md`)
+> ya está integrado en `work`; faltan las imágenes sociales, el icono y el re-QA.
+> 1. `src/app/opengraph-image.tsx` (y `twitter-image.tsx`, que la reutiliza): 1200×630, fondo carbón `#3d3a35`,
+>    nombre en blanco con peso 800, título profesional en durazno `#ffb38a`, retrato dentro de un arco (parte
+>    superior semicircular) sobre durazno, como en el hero. Nombre y título desde `site`; retrato desde
+>    `public/` con `fs` como hasta ahora. Sin fuentes remotas: si se quiere Bricolage Grotesque, incrustar el
+>    archivo de fuente local que ya use el build; si no está disponible, sans del sistema en 800.
+> 2. `src/app/icon.svg`: monograma «MJ» en tinta `#1f1c19` sobre durazno `#ffb38a`, esquinas redondeadas.
+> 3. `src/lib/seo.ts`, `README.md`: solo si alguna referencia a los colores o tipografías anteriores quedó obsoleta.
+> 4. Re-QA sobre el build de `work` (`SHOW_PLACEHOLDERS=true` y también sin la variable), en home y
+>    `/proyectos/<slug>`: sin scroll horizontal a 360 px; consola sin errores ni avisos de hidratación; enlaces
+>    y anclas sin romper; sin JS (formulario POST, `<details>` de servicios, contenido visible) y con
+>    `prefers-reduced-motion: reduce` (sin animaciones ni transformaciones); contraste AA; Lighthouse móvil y
+>    escritorio (objetivo ≥ 95 en Performance, Accessibility y SEO; anotar `benchmarkIndex` si la CPU es lenta).
+> 5. `npm run check` sin errores. Commit `P-47: …` en la rama `p47-social`; **sin push a `main` ni merge**.
+>    Los hallazgos del re-QA que toquen archivos de Claude van a «Solicitudes» en `AGENTS.md`, no se corrigen.
+>
+> Reglas: verificación solo headless, ninguna ventana visible; sin dependencias nuevas; no inventar contenido.
+> Aceptación: imágenes 1200×630 verificadas; icono legible a 16 px; tabla de resultados del re-QA en la nota
+> de la tarea; `npm run check` pasa.
+
 ---
 
 ## 5. Registro de decisiones
