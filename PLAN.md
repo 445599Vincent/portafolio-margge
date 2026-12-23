@@ -174,8 +174,8 @@ Fichas con radio 24–28 px, botones y etiquetas en píldora, retrato en arco.
 
 | Id | Entrega | Archivos | Agente · modelo | Depende de | Estado |
 |---|---|---|---|---|---|
-| P-40 | Base visual: tokens, tipografías con `next/font`, utilidades (`font-display`, `eyebrow`, `.ph`), botones y títulos de sección. El sitio debe quedar coherente aunque las secciones aún tengan la composición anterior | `globals.css`, `layout.tsx`, `components/ui/*` | Ejecutora · Opus | — | En curso — ejecutora `p40-base-visual` (worktree desde `work`), lanzada 2026-12-22 |
-| P-41 | Navbar (píldoras, menú móvil) + Hero (nombre como titular, etiqueta de cargo, retrato en arco sobre durazno, insignia «+5») | `components/layout/Navbar.tsx`, `sections/Hero.tsx` | Ejecutora · Opus | P-40 | Pendiente |
+| P-40 | Base visual: tokens, tipografías con `next/font`, utilidades (`font-display`, `eyebrow`, `.ph`), botones y títulos de sección. El sitio debe quedar coherente aunque las secciones aún tengan la composición anterior | `globals.css`, `layout.tsx`, `components/ui/*` | Ejecutora · Opus | — | Verificado — integrada en `work` (`1c482f4`). Acento de texto `#8f3413` (terracota oscurecida) pendiente de visto bueno del usuario |
+| P-41 | Navbar (píldoras, menú móvil) + Hero (nombre como titular, etiqueta de cargo, retrato en arco sobre durazno, insignia «+5») | `components/layout/Navbar.tsx`, `sections/Hero.tsx` | Ejecutora · Opus | P-40 | En curso — ejecutora `p40-base-visual`, rama `p41-navbar-hero` |
 | P-42 | Proyectos en mosaico (destacada 2×2 + fichas de color e imagen; las fichas sin imagen se ven terminadas) conservando el filtro `?categoria=`; fila de marcas | `sections/Projects.tsx`, `ProjectsGallery.tsx`, `Brands.tsx`, `components/ProjectCard.tsx`, `BrandLogo.tsx` | Ejecutora · Opus | P-40 | Pendiente |
 | P-43 | Sobre mí (fondo durazno, cifras en fichas), Servicios (mosaico; mantener `<details>` y `ServiceCta`), Metodología (6 pasos sobre carbón), Experiencia, Testimonios | `sections/About.tsx`, `Services.tsx`, `Process.tsx`, `Experience.tsx`, `Testimonials.tsx`, `components/ServiceCard.tsx`, `ExperienceItem.tsx`, `TestimonialCard.tsx` | Ejecutora · Sonnet | P-40 | Pendiente |
 | P-44 | Contacto (fondo tinta, formulario en ficha blanca), CTA final, Footer, 404 | `sections/Contact.tsx`, `ContactForm.tsx` (sin cambiar su lógica), `FinalCTA.tsx`, `components/CTA.tsx`, `SocialLinks.tsx`, `layout/Footer.tsx`, `app/not-found.tsx` | Ejecutora · Sonnet | P-40 | Pendiente |
@@ -205,12 +205,27 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
 
 | Ejecutora (sesión) | Rama / worktree | Modelo | Estado | Reutilizable para |
 |---|---|---|---|---|
-| `p40-base-visual` | `claude/p40-base-visual-1fb309` · `.claude/worktrees/p40-base-visual-1fb309` | Opus | P-40 en curso | P-41 (diseño más exigente), luego P-45 y P-46 |
+| `p40-base-visual` (`local_f97f31d4…`) | worktree `.claude/worktrees/p40-base-visual-1fb309`; una rama por entrega (`p41-navbar-hero`, …) | Opus | P-41 en curso | Única ejecutora disponible: recibe P-42, P-43, P-44, P-45 y P-46 en serie |
 
 #### Bitácora del rediseño
 
 - 2026-12-22 (noche): planificadora-auditora asume el frente. Checkout principal pasa a `work` (avance rápido a
   `34436b5`). La ejecutora de P-40 reporta a la planificadora.
+
+- 2026-12-23 00:25: **P-40 aceptada e integrada** (`1c482f4`, avance rápido). Auditoría: diff de 8 archivos sin
+  dependencias nuevas; `npm run check` OK (5/5 tests); headless propio en home y `/proyectos/proyecto-01`: sin scroll
+  horizontal a 360 px, consola limpia, sin JS todo visible (formulario POST, 8 `<details>`), movimiento reducido sin
+  animaciones; pares de contraste recalculados, todos AA. Capturas: `.capturas/P-40/` (4).
+- 2026-12-23 00:30: P-41 encargada a `p40-base-visual` (rama `p41-navbar-hero`).
+- **Aparcado 1 — lanzar ejecutoras nuevas:** el modo automático de permisos bloqueó `start_session` para P-42 y P-43
+  (dos intentos, sin regla nombrada). La planificadora no lo rodea. Mientras el usuario no lo apruebe, las entregas van
+  **en serie** a la única ejecutora existente: P-41 → P-42 → P-43 → P-44 → P-45 → P-46.
+- **Aparcado 2 — `git push origin work`:** falla sin credenciales (`could not read Username`; el gestor de credenciales
+  pide inicio de sesión interactivo). `work` queda solo en local hasta que el usuario haga el push o inicie sesión.
+- **Aparcado 3 — visto bueno del usuario:** acento de texto `#8f3413` (no está en la paleta aprobada; la terracota
+  viva `#e86a3d` no llega a AA como texto pequeño sobre papel y queda como relleno).
+- Para P-35/P-47: el export hecho en Windows da 404 en el prefetch `__next.proyectos.$d$slug.__PAGE__.txt`
+  (subcarpetas en vez de nombre con puntos). No viene del rediseño; comprobar en build Linux (Vercel).
 
 #### Encargo P-40 (para la ejecutora)
 
