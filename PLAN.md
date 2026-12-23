@@ -181,7 +181,7 @@ Fichas con radio 24–28 px, botones y etiquetas en píldora, retrato en arco.
 | P-44 | Contacto (fondo tinta, formulario en ficha blanca), CTA final, Footer, 404 | `sections/Contact.tsx`, `ContactForm.tsx` (sin cambiar su lógica), `FinalCTA.tsx`, `components/CTA.tsx`, `SocialLinks.tsx`, `layout/Footer.tsx`, `app/not-found.tsx` | Ejecutora · Sonnet | P-40 | Verificado — integrada en `work` (`12b63c7`), hecha por la ejecutora Opus. CTA terracota, Contacto tinta con ficha blanca, footer carbón, 404 durazno. Antes de publicar: sin proveedor de formulario configurado, el visitante ve «[Configurar NEXT_PUBLIC_FORM_PROVIDER…]» (ya ocurría; P-34) |
 | P-45 | Caso de estudio en el nuevo lenguaje. Sin maqueta: la ejecutora propone y manda capturas antes de cerrar | `sections/case-study/*`, `app/proyectos/[slug]/page.tsx` | Ejecutora · Opus | P-41, P-42 | Verificado — integrada en `work` (`c48f534`). **Pendiente de visto bueno del usuario** (sin maqueta): cabecera con el color y número de la ficha del proyecto, cartel de color si no hay portada, galería sin archivo con el motivo del arco, mosaico 2×2 de bloques, Participación sobre carbón (ficha clara de colaboración + ficha durazno de responsabilidad + equipo aparte), resultados no verificados con borde discontinuo, Aprendizajes en banda durazno |
 | P-46 | Movimiento moderado: elevación y cambio de color en fichas, entrada de etiquetas, cambio de fondo entre secciones; solo CSS o JS mínimo | `globals.css`, `components/ui/RevealObserver.tsx` y lo imprescindible | Ejecutora · Opus | P-41 a P-45 | Verificado — integrada en `work` (`7f08a8f`). Fichas que se elevan y cambian de color (`tile-hover` + variante `raised:`), etiquetas con rebote (`tag-pop`), insignia «+5» con giro único, cambio de fondo por banda (`data-band`). Pendiente de que el usuario lo vea en movimiento |
-| P-47 | Imágenes sociales e icono a la nueva paleta y tipografía; re-QA final (360 px, consola, Lighthouse ≥ 95) | `app/opengraph-image.tsx`, `twitter-image.tsx`, `icon.svg` | Ejecutora · Opus (reasignada de Codex el 2026-12-23) | P-46 | En curso — ejecutora `local_f97f31d4…`, rama `p47-social` |
+| P-47 | Imágenes sociales e icono a la nueva paleta y tipografía; re-QA final (360 px, consola, Lighthouse ≥ 95) | `app/opengraph-image.tsx`, `twitter-image.tsx`, `icon.svg` | Ejecutora · Opus (reasignada de Codex el 2026-12-23) | P-46 | Verificado — integrada en `work` (`0b95c84`). Performance móvil sin cumplir de forma estable (78–99 en local); repetir sobre el sitio publicado |
 
 Orden: P-40 sola → P-41, P-42 y P-43 en paralelo (archivos disjuntos) → P-44 y P-45 → P-46 → P-47.
 
@@ -252,6 +252,16 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
   sólidos y nada oculto; en el caso los bloques del mosaico no actúan como bandas. Capturas: `.capturas/P-46/` (11 +
   `auditoria/`). Ramas temporales P-40 a P-45 borradas (integradas); queda `p46-movimiento` en el worktree de la
   ejecutora para reutilizarla.
+- 2026-12-23: **P-47 aceptada e integrada** (`0b95c84`), hecha por la ejecutora (el usuario no usará Codex). 3 archivos:
+  `opengraph-image.tsx`, `icon.svg` y `layout.tsx` (`themeColor` a carbón, hallazgo del re-QA). Auditoría: `npm run
+  check` exit 0 (5/5); `out/opengraph-image` es PNG 1200×630; medición headless propia en caso y 404: 360 px sin scroll
+  horizontal, consola limpia (salvo el 404 esperado), sin JS visible, movimiento reducido sin animaciones. Lighthouse
+  13.9.1 (12 corridas, leídas de los JSON): Accessibility y SEO 100 en todas; escritorio Performance 100; **móvil
+  Performance 78–99** (home provisional 82/86, caso 78/99, home producción 97/80; TBT 148–1013 ms, LCP 0,8–1,6 s), con
+  mucha variación entre corridas del mismo build: objetivo ≥ 95 **no cumplido de forma estable**; repetir sobre el
+  sitio publicado. La imagen social usa Geist engrosada, no Bricolage 800 (ImageResponse no lee woff2; haría falta
+  añadir un TTF/OTF al repo). Pendientes que deja: `<title>` propio para la 404 (necesita texto), servicios «Por
+  confirmar» en producción, M del icono algo empastada a 16 px. Capturas: `.capturas/P-47/`.
 - **Estado al cierre de la noche:** P-40 a P-46 integradas en `work` (local, sin push). Falta P-47 (Codex). Visto
   bueno del usuario recibido el 2026-12-23 (lista abajo).
 
