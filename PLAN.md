@@ -180,8 +180,8 @@ Fichas con radio 24–28 px, botones y etiquetas en píldora, retrato en arco.
 | P-43 | Sobre mí (fondo durazno, cifras en fichas), Servicios (mosaico; mantener `<details>` y `ServiceCta`), Metodología (6 pasos sobre carbón), Experiencia, Testimonios | `sections/About.tsx`, `Services.tsx`, `Process.tsx`, `Experience.tsx`, `Testimonials.tsx`, `components/ServiceCard.tsx`, `ExperienceItem.tsx`, `TestimonialCard.tsx` | Ejecutora · Sonnet | P-40 | Verificado — integrada en `work` (`dd3f2b3`), hecha por la ejecutora Opus. A revisar por el usuario: «Cuéntame tu proyecto» pasa a ser la ficha terracota que cierra Servicios; Experiencia sobre tinte arena; Testimonios sin ver renderizado en su versión final (no hay testimonios aprobados) |
 | P-44 | Contacto (fondo tinta, formulario en ficha blanca), CTA final, Footer, 404 | `sections/Contact.tsx`, `ContactForm.tsx` (sin cambiar su lógica), `FinalCTA.tsx`, `components/CTA.tsx`, `SocialLinks.tsx`, `layout/Footer.tsx`, `app/not-found.tsx` | Ejecutora · Sonnet | P-40 | Verificado — integrada en `work` (`12b63c7`), hecha por la ejecutora Opus. CTA terracota, Contacto tinta con ficha blanca, footer carbón, 404 durazno. Antes de publicar: sin proveedor de formulario configurado, el visitante ve «[Configurar NEXT_PUBLIC_FORM_PROVIDER…]» (ya ocurría; P-34) |
 | P-45 | Caso de estudio en el nuevo lenguaje. Sin maqueta: la ejecutora propone y manda capturas antes de cerrar | `sections/case-study/*`, `app/proyectos/[slug]/page.tsx` | Ejecutora · Opus | P-41, P-42 | Verificado — integrada en `work` (`c48f534`). **Pendiente de visto bueno del usuario** (sin maqueta): cabecera con el color y número de la ficha del proyecto, cartel de color si no hay portada, galería sin archivo con el motivo del arco, mosaico 2×2 de bloques, Participación sobre carbón (ficha clara de colaboración + ficha durazno de responsabilidad + equipo aparte), resultados no verificados con borde discontinuo, Aprendizajes en banda durazno |
-| P-46 | Movimiento moderado: elevación y cambio de color en fichas, entrada de etiquetas, cambio de fondo entre secciones; solo CSS o JS mínimo | `globals.css`, `components/ui/RevealObserver.tsx` y lo imprescindible | Ejecutora · Opus | P-41 a P-45 | En curso — ejecutora `p40-base-visual`, rama `p46-movimiento` |
-| P-47 | Imágenes sociales e icono a la nueva paleta y tipografía; re-QA final (360 px, consola, Lighthouse ≥ 95) | `app/opengraph-image.tsx`, `twitter-image.tsx`, `icon.svg` | Codex · GPT-6-Sol · medium | P-46 | Pendiente |
+| P-46 | Movimiento moderado: elevación y cambio de color en fichas, entrada de etiquetas, cambio de fondo entre secciones; solo CSS o JS mínimo | `globals.css`, `components/ui/RevealObserver.tsx` y lo imprescindible | Ejecutora · Opus | P-41 a P-45 | Verificado — integrada en `work` (`7f08a8f`). Fichas que se elevan y cambian de color (`tile-hover` + variante `raised:`), etiquetas con rebote (`tag-pop`), insignia «+5» con giro único, cambio de fondo por banda (`data-band`). Pendiente de que el usuario lo vea en movimiento |
+| P-47 | Imágenes sociales e icono a la nueva paleta y tipografía; re-QA final (360 px, consola, Lighthouse ≥ 95) | `app/opengraph-image.tsx`, `twitter-image.tsx`, `icon.svg` | Codex · GPT-6-Sol · medium | P-46 | Pendiente — desbloqueada; encargo listo más abajo |
 
 Orden: P-40 sola → P-41, P-42 y P-43 en paralelo (archivos disjuntos) → P-44 y P-45 → P-46 → P-47.
 
@@ -205,7 +205,7 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
 
 | Ejecutora (sesión) | Rama / worktree | Modelo | Estado | Reutilizable para |
 |---|---|---|---|---|
-| `p40-base-visual` (`local_f97f31d4…`) | worktree `.claude/worktrees/p40-base-visual-1fb309`; una rama por entrega (`p41-navbar-hero`, …) | Opus | P-46 en curso | Única ejecutora disponible: recibe P-42, P-43, P-44, P-45 y P-46 en serie |
+| `p40-base-visual` (`local_f97f31d4…`) | worktree `.claude/worktrees/p40-base-visual-1fb309`; una rama por entrega (`p41-navbar-hero`, …) | Opus | Libre (worktree en `p46-movimiento`, ya integrada) | Tiene todo el contexto del rediseño: reutilizar para las correcciones que pida el usuario (rama nueva desde `work`) |
 
 #### Bitácora del rediseño
 
@@ -243,6 +243,28 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
   producción; con dos proyectos `CaseNav` enseña una sola ficha. Capturas: `.capturas/P-45/` (7 + `auditoria/`).
   P-46 encargada a la misma ejecutora (rama `p46-movimiento`).
 - Para Margge (contenido): las portadas verticales se recortan mucho en 16:9; pedir imágenes horizontales.
+- 2026-12-23 04:45: **P-46 aceptada e integrada** (`7f08a8f`). Auditoría: 19 archivos en `src/` (CSS, `RevealObserver` y
+  ganchos); `src/data`, `src/lib`, pruebas y dependencias intactos; `npm run check` OK (5/5); headless propio sin scroll
+  a 360 px y consola limpia. **Movimiento medido por fotograma:** fondo de `#metodologia` papel → carbón pasando por 25
+  colores intermedios con 0 fotogramas de contenido visible sobre color intermedio (`waiting → changing → done`);
+  etiqueta de servicios opacidad 0 → 1 y escala 0,5 → 1,12 → 1; ficha de proyecto en hover `translate 0 -6px`, durazno →
+  tinte durazno y sombra; con movimiento reducido 0 animaciones, sin `data-band`, hover solo de color; sin JS fondos
+  sólidos y nada oculto; en el caso los bloques del mosaico no actúan como bandas. Capturas: `.capturas/P-46/` (11 +
+  `auditoria/`). Ramas temporales P-40 a P-45 borradas (integradas); queda `p46-movimiento` en el worktree de la
+  ejecutora para reutilizarla.
+- **Estado al cierre de la noche:** P-40 a P-46 integradas en `work` (local, sin push). Falta P-47 (Codex) y el visto
+  bueno del usuario (lista en «Pendiente de visto bueno»).
+
+**Pendiente de visto bueno del usuario (rediseño):**
+1. P-45 entera (caso de estudio, sin maqueta) y el menú móvil abierto de P-41 (sin maqueta).
+2. Acento de texto `#8f3413` (fuera de la paleta aprobada; la terracota viva no llega a AA en texto pequeño).
+3. Barra de navegación siempre en píldora de tinta; retrato en arco con el durazno como marco (recortar a Margge sobre
+   durazno pide un PNG/WebP transparente); el rótulo `about.focus` salió del hero.
+4. Mosaico: la primera ficha visible es siempre la grande (`featured` ya no influye); fichas pequeñas sin resumen ni tipo.
+5. «Cuéntame tu proyecto» como ficha terracota de Servicios; Experiencia sobre tinte arena; «+5» repetido en hero y Sobre mí.
+6. Movimiento: verlo en vivo (rebote de etiquetas, giro de la insignia, fundido de fondo; con scroll muy rápido una
+   banda puede verse vacía ~0,4 s).
+7. Sin medir en ninguna entrega: Lighthouse (queda en P-47), otros navegadores y táctil real.
 - **Aparcado 1 — lanzar ejecutoras nuevas:** el modo automático de permisos bloqueó `start_session` para P-42 y P-43
   (dos intentos, sin regla nombrada). La planificadora no lo rodea. Mientras el usuario no lo apruebe, las entregas van
   **en serie** a la única ejecutora existente: P-41 → P-42 → P-43 → P-44 → P-45 → P-46.
