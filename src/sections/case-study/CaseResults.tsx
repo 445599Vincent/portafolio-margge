@@ -1,28 +1,38 @@
+import type { CSSProperties } from "react";
 import type { ProjectResult } from "@/lib/types";
 import { Content } from "@/components/ui/Content";
 import { cn, isHidden } from "@/lib/content";
 
 /**
- * Resultados del proyecto. Solo los marcados como `verified` se presentan como
- * confirmados; el resto se muestra explícitamente como pendiente de confirmar.
+ * Resultados del proyecto. Solo los marcados como `verified` se presentan como confirmados
+ * (ficha de color sólido); el resto se muestra explícitamente como pendiente de confirmar
+ * (ficha de borde discontinuo, sin relleno, y etiqueta).
  */
 export function CaseResults({ results: all }: { results: ProjectResult[] }) {
   const results = all.filter((r) => !isHidden(r.value) && !isHidden(r.label));
   if (results.length === 0) return null;
   return (
-    <ul className="mt-2 grid gap-px overflow-hidden bg-line sm:grid-cols-2">
+    <ul className="grid gap-4 sm:grid-cols-2 lg:gap-5">
       {results.map((r, i) => (
-        <li key={i} className="bg-paper py-6 sm:p-8 sm:first:pl-0 sm:[&:nth-child(odd)]:pl-0">
+        <li
+          key={i}
+          data-reveal
+          style={{ "--reveal-delay": `${(i % 2) * 70}ms` } as CSSProperties}
+          className={cn(
+            "flex min-w-0 flex-col items-start rounded-card-lg p-6 sm:p-9 sm:last:odd:col-span-2",
+            r.verified ? "on-color bg-terracotta" : "border-2 border-dashed border-ink/60",
+          )}
+        >
           <Content
             text={r.value}
             as="p"
-            className={cn("font-display text-5xl sm:text-6xl", r.verified && "text-accent")}
+            className="font-display max-w-full text-[clamp(3.5rem,17vw,5rem)] wrap-break-word lg:text-8xl"
           />
-          <Content text={r.label} as="p" className="mt-3 text-sm leading-relaxed" />
+          <Content text={r.label} as="p" className="mt-5 text-lg leading-snug font-medium" />
           {r.verified ? (
-            r.source && <p className="mt-2 text-xs text-muted">Fuente: {r.source}</p>
+            r.source && <p className="mt-3 text-sm">Fuente: {r.source}</p>
           ) : (
-            <p className="eyebrow mt-4 w-fit rounded-full border border-accent/40 px-2 py-0.5 text-[0.6rem] text-accent">
+            <p data-reveal-tag="" className="mt-6 rounded-pill bg-tint-peach px-4 py-1.5 text-sm font-bold text-accent">
               Pendiente de confirmar
             </p>
           )}

@@ -8,30 +8,41 @@ import { ArrowUpRight } from "./ui/Icons";
 /**
  * Superficies de las fichas, en el orden en que se reparten. Todas (también en hover) admiten su
  * texto con contraste AA. `number` es el color del número decorativo y `action`, el del botón de flecha.
+ * El caso de estudio reutiliza la superficie de su ficha; `name` es su valor de `data-surface`.
  */
-const surfaces = [
+export const projectSurfaces = [
   {
-    card: "on-dark bg-carbon text-paper hover:bg-ink",
+    name: "carbon",
+    card: "on-dark bg-carbon text-paper",
+    hover: "hover:bg-ink",
     number: "text-peach",
     action: "bg-peach text-ink",
   },
   {
-    card: "on-color bg-peach text-ink hover:bg-tint-peach",
+    name: "peach",
+    card: "on-color bg-peach text-ink",
+    hover: "hover:bg-tint-peach",
     number: "text-terracotta",
     action: "bg-ink text-peach",
   },
   {
-    card: "on-color bg-terracotta text-ink hover:bg-peach",
+    name: "terracotta",
+    card: "on-color bg-terracotta text-ink",
+    hover: "hover:bg-peach",
     number: "text-ink",
     action: "bg-ink text-paper",
   },
   {
-    card: "on-color bg-tint-clay text-ink hover:bg-peach",
+    name: "paper",
+    card: "on-color bg-tint-clay text-ink",
+    hover: "hover:bg-peach",
     number: "text-terracotta",
     action: "bg-ink text-paper",
   },
   {
-    card: "on-dark bg-ink text-paper hover:bg-carbon",
+    name: "ink",
+    card: "on-dark bg-ink text-paper",
+    hover: "hover:bg-carbon",
     number: "text-terracotta",
     action: "bg-terracotta text-ink",
   },
@@ -47,7 +58,7 @@ type Props = {
 };
 
 export function ProjectCard({ project, index, large, className }: Props) {
-  const surface = surfaces[index % surfaces.length];
+  const surface = projectSurfaces[index % projectSurfaces.length];
   // Marca y año provisionales no se muestran en producción (ni su separador)
   const meta = [project.brandName, project.year].filter((text) => !isHidden(text));
   return (
@@ -58,6 +69,7 @@ export function ProjectCard({ project, index, large, className }: Props) {
         // El enlace cubre toda la ficha: el foco se dibuja alrededor de ella.
         "has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-accent",
         surface.card,
+        surface.hover,
         className,
       )}
     >

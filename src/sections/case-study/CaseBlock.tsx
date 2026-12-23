@@ -1,6 +1,15 @@
 import type { ReactNode } from "react";
 import { Content } from "@/components/ui/Content";
-import { isHidden } from "@/lib/content";
+import { cn, isHidden } from "@/lib/content";
+
+/** Color de la ficha. Los tintes declaran `data-surface="paper"`: comparten su texto y acentos. */
+const tones = {
+  sand: { surface: "paper", card: "on-light bg-tint-sand" },
+  clay: { surface: "paper", card: "on-light bg-tint-clay" },
+  blush: { surface: "paper", card: "on-light bg-tint-peach" },
+  peach: { surface: "peach", card: "on-color bg-peach" },
+  carbon: { surface: "carbon", card: "on-dark bg-carbon text-paper" },
+};
 
 type Props = {
   label: string;
@@ -8,24 +17,38 @@ type Props = {
   text?: string;
   children?: ReactNode;
   id?: string;
+  /** Sin tono, el bloque va directamente sobre el fondo de la página. */
+  tone?: keyof typeof tones;
+  /** A todo el ancho: titular a la izquierda y contenido a la derecha en escritorio. */
+  wide?: boolean;
 };
 
-/** Fila editorial del caso de estudio: etiqueta a la izquierda, contenido a la derecha. */
-export function CaseBlock({ label, text, children, id }: Props) {
+/** Bloque de contenido del caso de estudio: titular y texto en una ficha de color. */
+export function CaseBlock({ label, text, children, id, tone, wide }: Props) {
   // Sin texto visible ni contenido adicional, el bloque no se muestra
   if ((text === undefined || isHidden(text)) && !children) return null;
   return (
     <section
       aria-labelledby={id}
-      className="grid gap-4 border-t border-line py-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-12"
+      data-surface={tone ? tones[tone].surface : "paper"}
+      className={cn(
+        "min-w-0",
+        tone && ["rounded-card-lg p-6 sm:p-9 lg:p-10", tones[tone].card].join(" "),
+        // Si el número de bloques visibles es impar, el último cierra la fila.
+        !wide && "lg:last:odd:col-span-full",
+        wide && "lg:grid lg:grid-cols-[1fr_1.7fr] lg:gap-12",
+      )}
       data-reveal
     >
-      <h2 id={id} className="eyebrow pt-1.5 text-muted">
+      <h2
+        id={id}
+        className={cn("font-display text-balance", tone ? "text-4xl sm:text-5xl" : "text-[2.75rem] sm:text-6xl")}
+      >
         {label}
       </h2>
-      <div>
+      <div className={cn("mt-6", wide && "lg:mt-1")}>
         {text !== undefined && (
-          <Content text={text} as="p" className="font-display text-2xl leading-snug text-pretty sm:text-3xl" />
+          <Content text={text} as="p" className="max-w-prose text-lg leading-relaxed text-pretty wrap-break-word" />
         )}
         {children}
       </div>

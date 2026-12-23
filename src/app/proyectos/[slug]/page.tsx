@@ -13,6 +13,7 @@ import { CaseBlock } from "@/sections/case-study/CaseBlock";
 import { CaseInvolvement } from "@/sections/case-study/CaseInvolvement";
 import { CaseResults } from "@/sections/case-study/CaseResults";
 import { CaseGallery } from "@/sections/case-study/CaseGallery";
+import { CaseLearnings } from "@/sections/case-study/CaseLearnings";
 import { CaseNav } from "@/sections/case-study/CaseNav";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -55,6 +56,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const band = "bg-paper has-[section]:py-16 sm:has-[section]:py-24";
+
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
@@ -70,22 +73,27 @@ export default async function ProjectPage({ params }: Props) {
       )}
       <CaseHeader project={project} />
 
-      <div className="container-site py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl">
-          <CaseBlock id="contexto" label="Contexto" text={project.context} />
-          <CaseBlock id="objetivo" label="Objetivo" text={project.objective} />
-          <CaseBlock id="reto" label="Reto" text={project.challenge} />
-          <CaseBlock id="estrategia" label="Estrategia" text={project.strategy} />
+      {/* Las bandas solo tienen alto si contienen algún bloque visible. */}
+      <div className={band}>
+        <div className="container-site grid gap-4 lg:grid-cols-2 lg:gap-5">
+          <CaseBlock id="contexto" label="Contexto" text={project.context} tone="sand" />
+          <CaseBlock id="objetivo" label="Objetivo" text={project.objective} tone="peach" />
+          <CaseBlock id="reto" label="Reto" text={project.challenge} tone="carbon" />
+          <CaseBlock id="estrategia" label="Estrategia" text={project.strategy} tone="clay" />
+        </div>
+      </div>
 
-          <CaseInvolvement project={project} />
+      <CaseInvolvement project={project} />
 
-          <CaseBlock id="ejecucion" label="Ejecución" text={project.execution}>
+      <div className={band}>
+        <div className="container-site grid gap-16 sm:gap-20">
+          <CaseBlock id="ejecucion" label="Ejecución" text={project.execution} tone="blush" wide>
             {visibleTexts(project.deliverables).length > 0 && (
               <div className="mt-10">
-                <h3 className="text-sm font-medium">Contenido y piezas desarrolladas</h3>
+                <h3 className="font-bold">Contenido y piezas desarrolladas</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {visibleTexts(project.deliverables).map((d, i) => (
-                    <li key={i} className="rounded-full border border-line px-4 py-1.5 text-sm">
+                    <li key={i} data-reveal-tag="" className="rounded-pill border border-ink/45 px-4 py-1.5 text-sm">
                       <Content text={d} />
                     </li>
                   ))}
@@ -99,12 +107,12 @@ export default async function ProjectPage({ params }: Props) {
               <CaseResults results={project.results} />
             </CaseBlock>
           )}
-
-          <CaseGallery items={project.gallery} />
-
-          <CaseBlock id="aprendizajes" label="Aprendizajes e impacto" text={project.learnings} />
         </div>
       </div>
+
+      <CaseGallery items={project.gallery} />
+
+      <CaseLearnings text={project.learnings} />
 
       <CaseNav prev={prev} next={next} />
 

@@ -3,12 +3,23 @@ import type { Project } from "@/lib/types";
 import { getBrand } from "@/data/brands";
 import { getCategoryLabel } from "@/data/categories";
 import { Content } from "@/components/ui/Content";
-import { isHidden } from "@/lib/content";
+import { cn, isHidden, showPlaceholders } from "@/lib/content";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { ArrowLeft } from "@/components/ui/Icons";
+import { projectSurface } from "./project-surface";
+
+/** Cartel que ocupa el lugar de la portada mientras no hay imagen: contrasta con cada cabecera. */
+const posters: Record<string, string> = {
+  carbon: "on-color bg-peach text-ink",
+  peach: "on-dark bg-carbon text-peach",
+  terracotta: "on-dark bg-ink text-peach",
+  paper: "on-color bg-terracotta text-ink",
+  ink: "on-color bg-terracotta text-ink",
+};
 
 export function CaseHeader({ project }: { project: Project }) {
   const brand = getBrand(project.brandId);
+  const surface = projectSurface(project);
   const meta = [
     { label: "Marca", value: brand.name },
     { label: "Año", value: project.year },
@@ -18,50 +29,75 @@ export function CaseHeader({ project }: { project: Project }) {
   ].filter((m) => !isHidden(m.value));
 
   return (
-    <header className="pt-28 sm:pt-36">
+    <header data-surface={surface.name} className={cn(surface.card, "pt-28 pb-16 sm:pt-32 sm:pb-24")}>
       <div className="container-site">
         <Link
           href="/#proyectos"
-          className="group inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+          className="group inline-flex min-h-11 items-center gap-2.5 rounded-pill border border-current/45 px-5 text-sm font-bold transition-colors duration-300 hover:border-current"
         >
-          <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
+          <ArrowLeft className="size-4 transition-transform duration-300 motion-safe:group-hover:-translate-x-1" />
           Volver a proyectos
         </Link>
 
-        <p className="eyebrow animate-fade-up mt-10 flex flex-wrap gap-x-3 text-muted">
-          <span className="text-accent">Caso de estudio</span>
+        <ul className="animate-fade-up mt-12 flex flex-wrap gap-2 text-sm font-bold sm:mt-16">
+          <li data-reveal-tag="" className={cn("rounded-pill px-4 py-1.5", surface.action)}>
+            Caso de estudio
+          </li>
           {project.categories.map((c) => (
-            <span key={c}>· {getCategoryLabel(c)}</span>
+            <li key={c} data-reveal-tag="" className="rounded-pill border border-current/45 px-4 py-1.5">
+              {getCategoryLabel(c)}
+            </li>
           ))}
-        </p>
+        </ul>
 
-        <h1 className="font-display animate-fade-up mt-6 max-w-5xl text-[clamp(3rem,10vw,8rem)] leading-[0.9] text-balance">
+        <h1 className="font-display animate-fade-up mt-6 text-[clamp(2.75rem,9vw,7.5rem)] leading-[0.95] text-balance wrap-break-word hyphens-auto">
           <Content text={project.title} />
         </h1>
         <Content
           text={project.summary}
           as="p"
-          className="animate-fade-up mt-8 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl"
+          className="animate-fade-up mt-8 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl"
         />
 
-        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-line py-6 sm:grid-cols-3 sm:py-8 lg:grid-cols-5">
-          {meta.map((m) => (
-            <div key={m.label}>
-              <dt className="eyebrow text-[0.65rem] text-muted">{m.label}</dt>
-              <Content text={m.value} as="dd" className="mt-2 text-sm font-medium sm:text-base" />
+        {meta.length > 0 && (
+          <dl className="on-light mt-12 flex flex-wrap gap-3 text-ink">
+            {meta.map((m) => (
+              <div key={m.label} className="min-w-0 flex-1 basis-36 rounded-card bg-paper p-5 sm:basis-44">
+                <dt className="text-sm text-muted">{m.label}</dt>
+                <Content text={m.value} as="dd" className="mt-2 leading-snug font-bold wrap-break-word" />
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div className={meta.length > 0 ? "mt-4" : "mt-12"}>
+          {project.cover.src ? (
+            <MediaFrame
+              media={project.cover}
+              aspect="aspect-[4/3] sm:aspect-[16/9]"
+              sizes="(min-width: 1344px) 1248px, 100vw"
+              preload
+              className="rounded-card-lg"
+            />
+          ) : (
+            <div
+              className={cn(
+                "flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-card-lg p-6 sm:aspect-[5/2] sm:p-10",
+                posters[surface.name],
+              )}
+            >
+              <p className="text-right text-sm sm:text-base">
+                {showPlaceholders && <span className="ph">[Agregar imagen principal del proyecto]</span>}
+              </p>
+              <span
+                aria-hidden
+                className="font-display block text-[clamp(9rem,31vw,27rem)] leading-[0.74] tracking-[-0.06em]"
+              >
+                {surface.position}
+              </span>
             </div>
-          ))}
-        </dl>
-      </div>
-
-      <div className="container-site mt-12 sm:mt-16">
-        <MediaFrame
-          media={project.cover}
-          aspect="aspect-[4/3] sm:aspect-[16/9]"
-          sizes="(min-width: 1344px) 1248px, 100vw"
-          preload
-          label="[Agregar imagen principal del proyecto]"
-        />
+          )}
+        </div>
       </div>
     </header>
   );

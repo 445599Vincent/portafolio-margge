@@ -2,55 +2,54 @@ import type { Project } from "@/lib/types";
 import { getBrand } from "@/data/brands";
 import { site } from "@/data/site";
 import { Content } from "@/components/ui/Content";
+import { visibleTexts } from "@/lib/content";
 
 /**
  * Bloque clave del caso: separa claramente
- * "trabajó con esta marca" de "fue responsable de estas acciones".
+ * "trabajó con esta marca" (ficha clara) de "fue responsable de estas acciones" (ficha durazno).
+ * El trabajo del equipo va aparte, en una ficha sin relleno.
  */
 export function CaseInvolvement({ project }: { project: Project }) {
-  const { collaboration, responsibleFor, teamContributions } = project.involvement;
+  const { collaboration } = project.involvement;
+  const responsibleFor = visibleTexts(project.involvement.responsibleFor);
+  const teamContributions = visibleTexts(project.involvement.teamContributions ?? []);
   const brand = getBrand(project.brandId);
+  const hasCollaboration = visibleTexts([brand.name, collaboration]).length > 0;
+  if (!hasCollaboration && responsibleFor.length === 0 && teamContributions.length === 0) return null;
 
   return (
     <section
       aria-labelledby="participacion-title"
-      className="my-10 border border-ink/15 bg-paper-2/50 p-6 sm:my-14 sm:p-10 lg:p-14"
-      data-reveal
+      data-surface="carbon"
+      className="on-dark bg-carbon py-16 text-paper sm:py-24"
     >
-      <h2 id="participacion-title" className="eyebrow text-accent">
-        Participación de {site.shortName}
-      </h2>
+      <div className="container-site">
+        <h2
+          id="participacion-title"
+          className="font-display text-[2.75rem] text-balance text-white sm:text-6xl lg:text-7xl"
+          data-reveal
+        >
+          Participación de {site.shortName}
+        </h2>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-3 lg:gap-12">
-        <div>
-          <h3 className="text-sm font-medium">Colaboración con la marca</h3>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            <Content text={brand.name} className="text-ink" />
-          </p>
-          <Content text={collaboration} as="p" className="mt-2 leading-relaxed" />
-        </div>
+        <div className="mt-10 flex flex-col gap-4 sm:mt-14 lg:flex-row lg:gap-5">
+          {hasCollaboration && (
+            <div className="on-light min-w-0 flex-1 rounded-card-lg bg-paper p-6 text-ink sm:p-9" data-reveal>
+              <h3 className="font-bold text-muted">Colaboración con la marca</h3>
+              <Content text={brand.name} as="p" className="font-display mt-6 text-3xl wrap-break-word sm:text-4xl" />
+              <Content text={collaboration} as="p" className="mt-4 text-lg leading-relaxed" />
+            </div>
+          )}
 
-        <div className="lg:col-span-2 lg:border-l lg:border-ink/10 lg:pl-12">
-          <h3 className="text-sm font-medium">Responsabilidad directa de {site.shortName}</h3>
-          <ul className="mt-4 space-y-3">
-            {responsibleFor.map((item, i) => (
-              <li key={i} className="flex gap-3 text-lg leading-snug">
-                <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-accent" />
-                <Content text={item} />
-              </li>
-            ))}
-          </ul>
-
-          {teamContributions && teamContributions.length > 0 && (
-            <div className="mt-10 border-t border-ink/10 pt-6">
-              <h3 className="text-sm font-medium text-muted">Trabajo del equipo o la agencia</h3>
-              <p className="mt-1 text-xs text-muted">
-                Se incluye como contexto. No se atribuye a {site.shortName}.
-              </p>
-              <ul className="mt-4 space-y-2 text-sm text-muted">
-                {teamContributions.map((item, i) => (
-                  <li key={i} className="flex gap-3">
-                    <span aria-hidden className="mt-[0.65em] h-px w-3 shrink-0 bg-current" />
+          {responsibleFor.length > 0 && (
+            <div className="on-color min-w-0 flex-[1.7] rounded-card-lg bg-peach p-6 text-ink sm:p-9" data-reveal>
+              <h3 className="font-display text-3xl text-balance sm:text-4xl">
+                Responsabilidad directa de {site.shortName}
+              </h3>
+              <ul className="mt-6 divide-y divide-ink/25 border-t border-ink/25">
+                {responsibleFor.map((item, i) => (
+                  <li key={i} className="flex gap-4 py-4 text-lg leading-snug font-medium last:pb-0">
+                    <span aria-hidden className="mt-[0.35em] size-3 shrink-0 rounded-pill bg-ink" />
                     <Content text={item} />
                   </li>
                 ))}
@@ -58,6 +57,28 @@ export function CaseInvolvement({ project }: { project: Project }) {
             </div>
           )}
         </div>
+
+        {teamContributions.length > 0 && (
+          <div
+            className="mt-4 grid gap-6 rounded-card-lg border border-paper/45 p-6 sm:p-9 lg:mt-5 lg:grid-cols-[1fr_1.7fr] lg:gap-14"
+            data-reveal
+          >
+            <div>
+              <h3 className="font-bold">Trabajo del equipo o la agencia</h3>
+              <p className="mt-2 text-sm leading-relaxed text-paper/80">
+                Se incluye como contexto. No se atribuye a {site.shortName}.
+              </p>
+            </div>
+            <ul className="space-y-3">
+              {teamContributions.map((item, i) => (
+                <li key={i} className="flex gap-4 leading-relaxed">
+                  <span aria-hidden className="mt-[0.75em] h-px w-3 shrink-0 bg-current" />
+                  <Content text={item} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );
