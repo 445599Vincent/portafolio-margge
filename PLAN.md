@@ -146,9 +146,77 @@ sería un cambio de configuración, no de código.
    `SITE_NOINDEX=true`. Opcional en Preview: `SHOW_PLACEHOLDERS=true`.
 4. El primer deploy desde `main` todavía usa Netlify Forms (el formulario no enviará): es normal hasta P-35.
 
+### E. Rediseño — dirección B «Bloque de color», paleta 1 «Carbón y terracota» (aprobado 2026-12-22)
+
+Maquetas (lienzo privado del usuario): https://claude.ai/artifact/KEnLoWNH2vm1Z7xWzErA3T — artboards
+«B · Paleta 1» (portada + proyectos), «Resto de la home» y «Móvil». No hay maqueta del caso de estudio ni del
+menú móvil abierto. Las maquetas son la referencia de composición; los textos salen siempre de `src/data/*`.
+
+**Cómo se trabaja este frente (planificadora + ejecutoras):** la planificadora lanza hasta 3 ejecutoras, cada una
+en su worktree y su rama temporal, y audita cada entrega antes de integrarla. El usuario solo habla con la
+planificadora. Codex sigue recibiendo sus encargos pegados por el usuario.
+
+- **Rama de trabajo:** `work` (se crea desde `migracion-cloudflare`; contiene la exportación estática de P-30).
+  Toda ejecutora sale de `work`; lo aceptado entra por avance rápido.
+- **Rama de despliegue:** `main` (push = deploy). No se toca sin orden expresa del usuario y nunca antes de P-35.
+- **Puerta para aceptar una entrega:** `npm run check` sin errores (typecheck + lint + build + tests), capturas
+  headless a 1280 px y 375 px en `.capturas/<P-xx>/` (excluida de Git), sin scroll horizontal a 360 px, contraste
+  AA, sitio usable sin JS y con movimiento reducido (no romper P-11, P-14, P-15).
+
+**Tokens:** carbón `#3d3a35` (fondo principal, texto blanco) · durazno `#ffb38a` (resalte, texto tinta) ·
+terracota viva `#e86a3d` (segundo acento, texto tinta) · tinta `#1f1c19` · papel `#f5f2ec` · texto secundario
+`#4f4a43` · tintes `#ead9cc`, `#ffdccb`, `#e6e1d8`. Titulares: Bricolage Grotesque 700–800; texto: DM Sans.
+Fichas con radio 24–28 px, botones y etiquetas en píldora, retrato en arco.
+
+| Id | Entrega | Archivos | Agente · modelo | Depende de | Estado |
+|---|---|---|---|---|---|
+| P-40 | Base visual: tokens, tipografías con `next/font`, utilidades (`font-display`, `eyebrow`, `.ph`), botones y títulos de sección. El sitio debe quedar coherente aunque las secciones aún tengan la composición anterior | `globals.css`, `layout.tsx`, `components/ui/*` | Ejecutora · Opus | — | Pendiente |
+| P-41 | Navbar (píldoras, menú móvil) + Hero (nombre como titular, etiqueta de cargo, retrato en arco sobre durazno, insignia «+5») | `components/layout/Navbar.tsx`, `sections/Hero.tsx` | Ejecutora · Opus | P-40 | Pendiente |
+| P-42 | Proyectos en mosaico (destacada 2×2 + fichas de color e imagen; las fichas sin imagen se ven terminadas) conservando el filtro `?categoria=`; fila de marcas | `sections/Projects.tsx`, `ProjectsGallery.tsx`, `Brands.tsx`, `components/ProjectCard.tsx`, `BrandLogo.tsx` | Ejecutora · Opus | P-40 | Pendiente |
+| P-43 | Sobre mí (fondo durazno, cifras en fichas), Servicios (mosaico; mantener `<details>` y `ServiceCta`), Metodología (6 pasos sobre carbón), Experiencia, Testimonios | `sections/About.tsx`, `Services.tsx`, `Process.tsx`, `Experience.tsx`, `Testimonials.tsx`, `components/ServiceCard.tsx`, `ExperienceItem.tsx`, `TestimonialCard.tsx` | Ejecutora · Sonnet | P-40 | Pendiente |
+| P-44 | Contacto (fondo tinta, formulario en ficha blanca), CTA final, Footer, 404 | `sections/Contact.tsx`, `ContactForm.tsx` (sin cambiar su lógica), `FinalCTA.tsx`, `components/CTA.tsx`, `SocialLinks.tsx`, `layout/Footer.tsx`, `app/not-found.tsx` | Ejecutora · Sonnet | P-40 | Pendiente |
+| P-45 | Caso de estudio en el nuevo lenguaje. Sin maqueta: la ejecutora propone y manda capturas antes de cerrar | `sections/case-study/*`, `app/proyectos/[slug]/page.tsx` | Ejecutora · Opus | P-41, P-42 | Pendiente |
+| P-46 | Movimiento moderado: elevación y cambio de color en fichas, entrada de etiquetas, cambio de fondo entre secciones; solo CSS o JS mínimo | `globals.css`, `components/ui/RevealObserver.tsx` y lo imprescindible | Ejecutora · Opus | P-41 a P-45 | Pendiente |
+| P-47 | Imágenes sociales e icono a la nueva paleta y tipografía; re-QA final (360 px, consola, Lighthouse ≥ 95) | `app/opengraph-image.tsx`, `twitter-image.tsx`, `icon.svg` | Codex · GPT-6-Sol · medium | P-46 | Pendiente |
+
+Orden: P-40 sola → P-41, P-42 y P-43 en paralelo (archivos disjuntos) → P-44 y P-45 → P-46 → P-47.
+
+Pendiente del usuario: valores de la identidad personal de Margge (colores, tipografías, logo). Si llegan,
+se ajustan los tokens de P-40 con un encargo corto; no bloquea.
+
+#### Encargo P-40 (para la ejecutora)
+
+> P-40 · Base visual del rediseño. Rama propia desde `work`; commit solo en tu rama, sin push ni merge.
+> Lee `AGENTS.md` (reglas de contenido y propiedad de archivos) y la sección E de `PLAN.md` (tokens).
+> 1. `src/app/globals.css`: sustituye los tokens por la paleta «Carbón y terracota» conservando los nombres de
+>    variable que ya usan los componentes cuando el papel sea el mismo (`paper`, `ink`, `muted`, `line`, `accent`…)
+>    y añade los nuevos (`carbon`, `peach`, `terracotta`, tintes). `font-display` pasa a Bricolage Grotesque 800 con
+>    interletrado negativo; `eyebrow` y `.ph` se adaptan a la nueva paleta. Añade utilidades para ficha
+>    (radio 24–28 px) y píldora.
+> 2. `src/app/layout.tsx`: cambia Geist/Instrument Serif por DM Sans y Bricolage Grotesque con `next/font/google`
+>    (`display: "swap"`, solo los pesos usados). No toques el script en línea que limpia `<head>` ni `Analytics`.
+> 3. `src/components/ui/*`: `ButtonLink` (píldora; variantes sobre papel, carbón y durazno), `SectionTitle`
+>    (titular grande en Bricolage), `Content` y `MediaFrame` si hace falta por los nuevos radios.
+> 4. No rediseñes secciones: solo deben seguir viéndose correctas con la base nueva.
+>
+> Reglas: sin navegador, vista previa ni ventanas visibles; verificación solo headless. Sin dependencias nuevas
+> en `package.json` (para capturas usa Edge headless o `npx playwright` sin instalarlo en el proyecto). No
+> inventes contenido; todo texto sale de `src/data/*`. Nunca `rm -rf` ni borrado recursivo sobre carpetas de
+> worktree. Si una prueba falla, corrige la aplicación, no la prueba.
+>
+> Cumplido cuando: `npm run check` pasa; contraste AA en cada par texto/fondo que definas (lista los pares con su
+> ratio); sin scroll horizontal a 360 px; capturas de la home completa a 1280 px y 375 px en
+> `C:\Portafolio Margge\.capturas\P-40\NN-<pantalla>-<ancho>.png`.
+>
+> Reporte corto: rama, commit, archivos, resultado de `npm run check`, pares de contraste, capturas, pendientes.
+
 ---
 
 ## 5. Registro de decisiones
+
+- Rediseño (2026-12-22): el usuario aprueba la dirección B «Bloque de color» con la paleta 1 «Carbón y terracota»
+  (sección E). Se trabaja con planificadora + ejecutoras en worktrees; `work` es la rama de trabajo y `main` la de
+  despliegue.
 
 - Sitio oculto de buscadores (`SITE_NOINDEX=true` en `netlify.toml`) hasta tener contenido real.
 - Nombre correcto: **Margge** Jiménez.

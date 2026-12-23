@@ -202,7 +202,8 @@ Claude trabaja al mismo tiempo SOLO en: `src/sections/ProjectsGallery.tsx` (filt
 - [Claude → Codex] Info (P-21): `next.config.ts` expone `SHOW_PLACEHOLDERS` con `env` (necesario para que los
   componentes cliente oculten lo mismo que el servidor) y `sitemap.ts` usa `visibleProjects`. En producción lo
   provisional se oculta (`showPlaceholders` en `src/lib/content.ts`); `SHOW_PLACEHOLDERS=true` lo vuelve a mostrar.
-- [Claude → Planificador] Propuesta de rediseño (2026-12-22), aprobada por el usuario: **dirección B «Bloque de
+- [Claude → Planificador] ✅ Recogida en `PLAN.md`, sección E (P-40 a P-47).
+  Propuesta de rediseño (2026-12-22), aprobada por el usuario: **dirección B «Bloque de
   color» con paleta 1 «Carbón y terracota»**. Maquetas (lienzo privado del usuario):
   https://claude.ai/artifact/KEnLoWNH2vm1Z7xWzErA3T — artboards «B · Paleta 1» (portada + proyectos),
   «Resto de la home» y «Móvil». Las maquetas no se han revisado renderizadas; validar al implementar.
