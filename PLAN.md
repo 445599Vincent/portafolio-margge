@@ -252,10 +252,11 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
   sólidos y nada oculto; en el caso los bloques del mosaico no actúan como bandas. Capturas: `.capturas/P-46/` (11 +
   `auditoria/`). Ramas temporales P-40 a P-45 borradas (integradas); queda `p46-movimiento` en el worktree de la
   ejecutora para reutilizarla.
-- **Estado al cierre de la noche:** P-40 a P-46 integradas en `work` (local, sin push). Falta P-47 (Codex) y el visto
-  bueno del usuario (lista en «Pendiente de visto bueno»).
+- **Estado al cierre de la noche:** P-40 a P-46 integradas en `work` (local, sin push). Falta P-47 (Codex). Visto
+  bueno del usuario recibido el 2026-12-23 (lista abajo).
 
-**Pendiente de visto bueno del usuario (rediseño):**
+**Visto bueno del usuario (rediseño) — 2026-12-23: «Lo apruebo así».** Aprobados los puntos 1 a 6 tal como están
+(vistos en capturas, no en vivo). El punto 7 sigue sin medir y queda para P-47.
 1. P-45 entera (caso de estudio, sin maqueta) y el menú móvil abierto de P-41 (sin maqueta).
 2. Acento de texto `#8f3413` (fuera de la paleta aprobada; la terracota viva no llega a AA en texto pequeño).
 3. Barra de navegación siempre en píldora de tinta; retrato en arco con el durazno como marco (recortar a Margge sobre
@@ -270,7 +271,7 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
   **en serie** a la única ejecutora existente: P-41 → P-42 → P-43 → P-44 → P-45 → P-46.
 - **Aparcado 2 — `git push origin work`:** falla sin credenciales (`could not read Username`; el gestor de credenciales
   pide inicio de sesión interactivo). `work` queda solo en local hasta que el usuario haga el push o inicie sesión.
-- **Aparcado 3 — visto bueno del usuario:** acento de texto `#8f3413` (no está en la paleta aprobada; la terracota
+- **Aparcado 3 — resuelto (aprobado el 2026-12-23):** acento de texto `#8f3413` (no está en la paleta aprobada; la terracota
   viva `#e86a3d` no llega a AA como texto pequeño sobre papel y queda como relleno).
 - Para P-35/P-47: el export hecho en Windows da 404 en el prefetch `__next.proyectos.$d$slug.__PAGE__.txt`
   (subcarpetas en vez de nombre con puntos). No viene del rediseño; comprobar en build Linux (Vercel).
