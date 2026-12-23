@@ -181,7 +181,7 @@ Fichas con radio 24–28 px, botones y etiquetas en píldora, retrato en arco.
 | P-44 | Contacto (fondo tinta, formulario en ficha blanca), CTA final, Footer, 404 | `sections/Contact.tsx`, `ContactForm.tsx` (sin cambiar su lógica), `FinalCTA.tsx`, `components/CTA.tsx`, `SocialLinks.tsx`, `layout/Footer.tsx`, `app/not-found.tsx` | Ejecutora · Sonnet | P-40 | Verificado — integrada en `work` (`12b63c7`), hecha por la ejecutora Opus. CTA terracota, Contacto tinta con ficha blanca, footer carbón, 404 durazno. Antes de publicar: sin proveedor de formulario configurado, el visitante ve «[Configurar NEXT_PUBLIC_FORM_PROVIDER…]» (ya ocurría; P-34) |
 | P-45 | Caso de estudio en el nuevo lenguaje. Sin maqueta: la ejecutora propone y manda capturas antes de cerrar | `sections/case-study/*`, `app/proyectos/[slug]/page.tsx` | Ejecutora · Opus | P-41, P-42 | Verificado — integrada en `work` (`c48f534`). **Pendiente de visto bueno del usuario** (sin maqueta): cabecera con el color y número de la ficha del proyecto, cartel de color si no hay portada, galería sin archivo con el motivo del arco, mosaico 2×2 de bloques, Participación sobre carbón (ficha clara de colaboración + ficha durazno de responsabilidad + equipo aparte), resultados no verificados con borde discontinuo, Aprendizajes en banda durazno |
 | P-46 | Movimiento moderado: elevación y cambio de color en fichas, entrada de etiquetas, cambio de fondo entre secciones; solo CSS o JS mínimo | `globals.css`, `components/ui/RevealObserver.tsx` y lo imprescindible | Ejecutora · Opus | P-41 a P-45 | Verificado — integrada en `work` (`7f08a8f`). Fichas que se elevan y cambian de color (`tile-hover` + variante `raised:`), etiquetas con rebote (`tag-pop`), insignia «+5» con giro único, cambio de fondo por banda (`data-band`). Pendiente de que el usuario lo vea en movimiento |
-| P-47 | Imágenes sociales e icono a la nueva paleta y tipografía; re-QA final (360 px, consola, Lighthouse ≥ 95) | `app/opengraph-image.tsx`, `twitter-image.tsx`, `icon.svg` | Codex · GPT-6-Sol · medium | P-46 | Pendiente — desbloqueada; encargo listo más abajo |
+| P-47 | Imágenes sociales e icono a la nueva paleta y tipografía; re-QA final (360 px, consola, Lighthouse ≥ 95) | `app/opengraph-image.tsx`, `twitter-image.tsx`, `icon.svg` | Ejecutora · Opus (reasignada de Codex el 2026-12-23) | P-46 | En curso — ejecutora `local_f97f31d4…`, rama `p47-social` |
 
 Orden: P-40 sola → P-41, P-42 y P-43 en paralelo (archivos disjuntos) → P-44 y P-45 → P-46 → P-47.
 
@@ -302,9 +302,14 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
 >
 > Reporte corto: rama, commit, archivos, resultado de `npm run check`, pares de contraste, capturas, pendientes.
 
-#### Encargo P-47 (pegar a Codex cuando P-46 esté integrada en `work`)
+#### Encargo P-47 (reasignado a la ejecutora de Claude)
 
-> P-47 · Codex · GPT-6-Sol · `medium`. Rama nueva `p47-social` desde `work` (no desde `main` ni desde
+**Decisión del usuario (2026-12-23, relayada por la cabeza): «pero mo usare codex».** P-47 pasa a la ejecutora del
+rediseño; para esta entrega puede editar `opengraph-image.tsx`, `twitter-image.tsx`, `icon.svg` y, si hace falta,
+`src/lib/seo.ts` y `README.md` (archivos que `AGENTS.md` asigna a Codex). Los hallazgos del re-QA en archivos de
+secciones los corrige ella misma si son pequeños y los lista en el reporte. P-33 a P-35 **no** se empiezan.
+
+> P-47 · Ejecutora · Opus. Rama nueva `p47-social` desde `work` (no desde `main` ni desde
 > `migracion-cloudflare`); antes, `git status` limpio. El rediseño «Carbón y terracota» (sección E de `PLAN.md`)
 > ya está integrado en `work`; faltan las imágenes sociales, el icono y el re-QA.
 > 1. `src/app/opengraph-image.tsx` (y `twitter-image.tsx`, que la reutiliza): 1200×630, fondo carbón `#3d3a35`,
