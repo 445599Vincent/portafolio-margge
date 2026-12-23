@@ -5,76 +5,142 @@ import { Content } from "./ui/Content";
 import { MediaFrame } from "./ui/MediaFrame";
 import { ArrowUpRight } from "./ui/Icons";
 
+/**
+ * Superficies de las fichas, en el orden en que se reparten. Todas (también en hover) admiten su
+ * texto con contraste AA. `number` es el color del número decorativo y `action`, el del botón de flecha.
+ */
+const surfaces = [
+  {
+    card: "on-dark bg-carbon text-paper hover:bg-ink",
+    number: "text-peach",
+    action: "bg-peach text-ink",
+  },
+  {
+    card: "on-color bg-peach text-ink hover:bg-tint-peach",
+    number: "text-terracotta",
+    action: "bg-ink text-peach",
+  },
+  {
+    card: "on-color bg-terracotta text-ink hover:bg-peach",
+    number: "text-ink",
+    action: "bg-ink text-paper",
+  },
+  {
+    card: "on-color bg-tint-clay text-ink hover:bg-peach",
+    number: "text-terracotta",
+    action: "bg-ink text-paper",
+  },
+  {
+    card: "on-dark bg-ink text-paper hover:bg-carbon",
+    number: "text-terracotta",
+    action: "bg-terracotta text-ink",
+  },
+];
+
 type Props = {
   project: ProjectCardData;
-  /** Variante grande para proyectos destacados. */
+  /** Posición del proyecto en la lista completa: fija su número y su color aunque se filtre. */
+  index: number;
+  /** Ficha de 2×2 en escritorio: tipografía mayor, resumen y texto «Ver caso». */
   large?: boolean;
   className?: string;
 };
 
-export function ProjectCard({ project, large, className }: Props) {
+export function ProjectCard({ project, index, large, className }: Props) {
+  const surface = surfaces[index % surfaces.length];
   // Marca y año provisionales no se muestran en producción (ni su separador)
-  const meta = [
-    { text: project.brandName, className: "font-medium text-ink" },
-    { text: project.year },
-  ].filter((m) => !isHidden(m.text));
+  const meta = [project.brandName, project.year].filter((text) => !isHidden(text));
   return (
-    <article className={cn("group relative", className)}>
-      <div className="overflow-hidden">
-        <MediaFrame
-          media={project.cover}
-          aspect={large ? "aspect-[4/5] md:aspect-[16/10]" : "aspect-[4/5]"}
-          sizes={large ? "(min-width: 768px) 90vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
-          label="[Agregar imagen del proyecto]"
-          className="transition-transform duration-700 ease-(--ease-out-soft) group-hover:scale-[1.025]"
-        />
-      </div>
+    <article
+      className={cn(
+        "group relative flex h-full flex-col overflow-hidden rounded-card-lg transition-[background-color,translate,box-shadow] duration-500 ease-(--ease-out-soft)",
+        "hover:shadow-[0_24px_48px_-24px_rgb(31_28_25/0.55)] motion-safe:hover:-translate-y-1.5",
+        // El enlace cubre toda la ficha: el foco se dibuja alrededor de ella.
+        "has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-accent",
+        surface.card,
+        className,
+      )}
+    >
+      {project.cover.src && (
+        <div className="flex-1 p-2 pb-0">
+          <MediaFrame
+            media={project.cover}
+            aspect={large ? "h-full min-h-64 sm:min-h-80" : "h-full min-h-52"}
+            sizes={
+              large
+                ? "(min-width: 1024px) 48vw, 100vw"
+                : "(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
+            }
+            imgClassName="transition-transform duration-700 ease-(--ease-out-soft) motion-safe:group-hover:scale-[1.04]"
+          />
+        </div>
+      )}
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-        {meta.map((m, i) => (
-          <span key={i} className="contents">
-            {i > 0 && <span aria-hidden>·</span>}
-            <Content text={m.text} className={m.className} />
-          </span>
-        ))}
-        {meta.length > 0 && (
-          <span aria-hidden className="hidden sm:inline">
-            ·
+      <div className={cn("flex flex-col", !project.cover.src && "flex-1", large ? "p-6 sm:p-8" : "p-6")}>
+        <ul className="flex flex-wrap gap-1.5">
+          {project.categoryLabels.map((label) => (
+            <li
+              key={label}
+              data-reveal-tag=""
+              className="rounded-pill border border-current/45 px-3 py-1 text-xs font-bold"
+            >
+              {label}
+            </li>
+          ))}
+        </ul>
+
+        {/* Sin portada, el número es el motivo gráfico de la ficha. */}
+        {!project.cover.src && (
+          <span
+            aria-hidden
+            className={cn(
+              "font-display mt-auto block pt-6 leading-[0.8] tracking-[-0.06em]",
+              large ? "text-[clamp(8rem,38vw,18rem)] lg:text-[clamp(14rem,22vw,20rem)]" : "text-8xl",
+              surface.number,
+            )}
+          >
+            {String(index + 1).padStart(2, "0")}
           </span>
         )}
-        <span className="w-full sm:w-auto">
-          {project.categoryLabels.join(" / ")}
-        </span>
-      </div>
 
-      <h3 className={cn("font-display mt-3 text-balance", large ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl")}>
-        <Link
-          href={`/proyectos/${project.slug}`}
-          className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+        <h3
+          className={cn(
+            "font-display text-balance",
+            large ? "mt-8 text-4xl sm:text-5xl" : "mt-6 text-[1.75rem] leading-[1.05]",
+          )}
         >
-          <Content text={project.title} />
-        </Link>
-      </h3>
+          <Link
+            href={`/proyectos/${project.slug}`}
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+          >
+            <Content text={project.title} />
+          </Link>
+        </h3>
 
-      <Content text={project.type} as="p" className="mt-2 text-sm text-muted" />
-      <Content
-        text={project.summary}
-        as="p"
-        className="mt-3 max-w-prose text-[0.95rem] leading-relaxed text-ink/80"
-      />
+        {large && (
+          <Content text={project.summary} as="p" className="mt-4 max-w-prose leading-relaxed" />
+        )}
 
-      <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium">
-        <span className="relative after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 group-hover:after:scale-x-100">
-          Ver caso
-        </span>
-        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </span>
-
-      {/* Anillo de foco visible para teclado (el enlace cubre toda la tarjeta) */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -inset-2 rounded-sm ring-accent ring-offset-4 ring-offset-paper group-has-[a:focus-visible]:ring-2"
-      />
+        <div className="mt-5 flex items-end justify-between gap-4">
+          <p className="flex flex-wrap gap-x-2 gap-y-1 text-sm">
+            {meta.map((text, i) => (
+              <span key={i} className="contents">
+                {i > 0 && <span aria-hidden>·</span>}
+                <Content text={text} />
+              </span>
+            ))}
+          </p>
+          <span className="flex shrink-0 items-center gap-3 text-sm font-bold">
+            {large && "Ver caso"}
+            <span
+              aria-hidden
+              className={cn("flex size-11 items-center justify-center rounded-pill", surface.action)}
+            >
+              <ArrowUpRight className="size-5 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+            </span>
+          </span>
+        </div>
+      </div>
     </article>
   );
 }

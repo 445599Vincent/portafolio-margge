@@ -12,7 +12,12 @@ export function Projects() {
   );
 
   return (
-    <section id="proyectos" aria-labelledby="proyectos-title" className="bg-paper-2/60 py-24 sm:py-32 lg:py-40">
+    <section
+      id="proyectos"
+      aria-labelledby="proyectos-title"
+      data-surface="paper"
+      className="bg-paper py-20 sm:py-28 lg:py-32"
+    >
       <div className="container-site">
         <SectionTitle
           index={sectionIndex("proyectos")}

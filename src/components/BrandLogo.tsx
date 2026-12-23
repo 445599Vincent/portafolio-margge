@@ -2,24 +2,21 @@ import Image from "next/image";
 import type { Brand } from "@/lib/types";
 import { Content } from "./ui/Content";
 
-/** Logo de marca en escala de grises; si no hay logo, muestra el nombre. */
+/** Ficha de marca: logo en escala de grises (a color en hover); si no hay logo, muestra el nombre. */
 export function BrandLogo({ brand }: { brand: Brand }) {
   return (
-    <div className="group flex h-28 items-center justify-center px-6 sm:h-32">
+    <div className="group flex h-36 items-center justify-center rounded-card bg-white px-5 transition-colors duration-500 hover:bg-tint-peach sm:h-44">
       {brand.logo ? (
         <Image
           src={brand.logo}
           alt={brand.name}
           width={200}
           height={80}
-          sizes="150px"
-          className="h-12 w-auto max-w-full object-contain opacity-70 grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0 sm:h-14 sm:max-w-[150px]"
+          sizes="200px"
+          className="h-14 w-auto max-w-full object-contain grayscale transition-[filter] duration-500 group-hover:grayscale-0 sm:h-20 sm:max-w-[200px]"
         />
       ) : (
-        <Content
-          text={brand.name}
-          className="font-display text-2xl text-ink/70 transition-colors duration-500 group-hover:text-ink sm:text-[1.7rem]"
-        />
+        <Content text={brand.name} className="font-display text-center text-2xl text-ink sm:text-3xl" />
       )}
     </div>
   );
