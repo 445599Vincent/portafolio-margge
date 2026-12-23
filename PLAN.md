@@ -110,10 +110,10 @@ sería un cambio de configuración, no de código.
 
 | Id | Tarea | Agente · modelo · esfuerzo | Estado |
 |---|---|---|---|
-| P-30 | Migración técnica en rama `migracion-cloudflare`: exportación estática, imágenes optimizadas en build, formulario a Formspree, `_headers`, docs | Codex · GPT-6-Sol · high | En curso — cambios sin commit en la rama; se cierra junto con P-33 |
+| P-30 | Migración técnica en rama `migracion-cloudflare`: exportación estática, imágenes optimizadas en build, formulario a Formspree, `_headers`, docs | Codex · GPT-6-Sol · high | Hecho — ya estaba en `work`; revisada como completa en P-33 |
 | P-31 | Cuentas Formspree + Cloudflare | Usuario | Cancelado — reemplazado por P-34 |
 | P-32 | Cambio definitivo a Cloudflare | Codex + Usuario | Cancelado — reemplazado por P-35 |
-| P-33 | Terminar P-30 y adaptarlo a Vercel (ver encargo abajo); commit y push de la **rama** (no `main`) | Ejecutora · Opus (reasignada de Codex) | En curso — autorizada por el usuario el 2026-12-23 («Sí, haz P-33», relayado por la cabeza); ejecutora `local_f97f31d4…`, rama `p33-vercel` desde `work`, sin push ni despliegue. La parte de P-30 ya está en `work`. `migracion-cloudflare` no tiene commits fuera de `work` (comprobado por la cabeza) |
+| P-33 | Terminar P-30 y adaptarlo a Vercel (ver encargo abajo); commit y push de la **rama** (no `main`) | Ejecutora · Opus (reasignada de Codex) | Verificado — integrada en `work` (`a54b878`), hecha por la ejecutora. Probado solo en local; build en Linux y comportamiento real de Vercel **sin verificar** (se comprueba en el preview, P-35). Sin push |
 | P-34 | Crear formulario en Formspree; en Vercel (Hobby) importar el repo de GitHub y cargar las variables (ver checklist abajo) | Usuario | Pendiente |
 | P-35 | Cambio definitivo: verificar el preview de la rama en Vercel, merge a `main`, verificar `*.vercel.app` en producción, envío de prueba del formulario, desconectar Netlify del repo | Codex · GPT-6-Luna · low + Usuario | Bloqueado (P-33, P-34) |
 
@@ -141,7 +141,9 @@ sería un cambio de configuración, no de código.
 
 1. Formspree: crear cuenta y formulario "contacto"; copiar el endpoint `https://formspree.io/f/…`.
 2. Vercel: crear cuenta con GitHub (plan Hobby) → Add New → Project → importar `445599Vincent/portafolio-margge`.
-   Framework: Next.js (detectado). No cambiar build ni output.
+   No cambiar preset, build ni output: `vercel.json` manda sobre el panel (`framework: null`, salida `out/`), así que
+   el proyecto puede aparecer como «Other». Elegir Node.js 22.x si no viene seleccionado y dejar activada la
+   exposición de variables de sistema (para `VERCEL_PROJECT_PRODUCTION_URL`).
 3. Variables (Production y Preview): `NEXT_PUBLIC_FORM_PROVIDER=formspree`, `NEXT_PUBLIC_FORM_ENDPOINT=<endpoint>`,
    `SITE_NOINDEX=true`. Opcional en Preview: `SHOW_PLACEHOLDERS=true`.
 4. El primer deploy desde `main` todavía usa Netlify Forms (el formulario no enviará): es normal hasta P-35.
@@ -262,6 +264,15 @@ Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin bor
   sitio publicado. La imagen social usa Geist engrosada, no Bricolage 800 (ImageResponse no lee woff2; haría falta
   añadir un TTF/OTF al repo). Pendientes que deja: `<title>` propio para la 404 (necesita texto), servicios «Por
   confirmar» en producción, M del icono algo empastada a 16 px. Capturas: `.capturas/P-47/`.
+- 2026-12-23: **P-33 aceptada e integrada** (`a54b878`). 5 archivos: `vercel.json`, `tests/vercel-config.test.mjs`,
+  `README.md`, `.env.example`, comentarios de `src/data/site.ts`; `netlify.toml`, `_headers` y `package.json` intactos.
+  Auditoría: diff leído entero; `vercel.json` equivale a `_headers` (lo comprueba la prueba nueva); `npm run check`
+  exit 0 (7/7). Decisión de la ejecutora, **no verificada por la planificadora**: `framework: null` + `outputDirectory:
+  "out"` en vez del preset Next.js, para que Vercel publique `out/` tras el `postbuild`. **Sin verificar hasta el
+  preview de Vercel (P-35):** build en Linux con Node 22, que el prefetch `__next…__PAGE__.txt` deje de dar 404 (es de
+  Next en Windows, no de nuestro script), `cleanUrls`, 404 propia, `Content-Type` de las imágenes sociales y que
+  `VERCEL_PROJECT_PRODUCTION_URL` llegue al build. Al quitar Netlify (P-35) se podrán retirar `netlify.toml`,
+  `public/__forms.html` y el script de `layout.tsx`.
 - **Estado al cierre de la noche:** P-40 a P-46 integradas en `work` (local, sin push). Falta P-47 (Codex). Visto
   bueno del usuario recibido el 2026-12-23 (lista abajo).
 
