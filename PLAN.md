@@ -158,6 +158,10 @@ planificadora. Codex sigue recibiendo sus encargos pegados por el usuario.
 
 - **Rama de trabajo:** `work` (se crea desde `migracion-cloudflare`; contiene la exportación estática de P-30).
   Toda ejecutora sale de `work`; lo aceptado entra por avance rápido.
+- **Checkout principal (desde 2026-12-22, noche):** `C:\Portafolio Margge` está en **`work`**, no en
+  `migracion-cloudflare`. **Codex: antes de retomar P-33, `git status` limpio y `git switch migracion-cloudflare`**
+  (avisar a la planificadora, porque el hub y la integración viven en `work`). Al cerrar P-33, `work` se
+  rebasa o se le integra `migracion-cloudflare` con una entrega propia.
 - **Rama de despliegue:** `main` (push = deploy). No se toca sin orden expresa del usuario y nunca antes de P-35.
 - **Puerta para aceptar una entrega:** `npm run check` sin errores (typecheck + lint + build + tests), capturas
   headless a 1280 px y 375 px en `.capturas/<P-xx>/` (excluida de Git), sin scroll horizontal a 360 px, contraste
@@ -183,6 +187,22 @@ Orden: P-40 sola → P-41, P-42 y P-43 en paralelo (archivos disjuntos) → P-44
 
 Pendiente del usuario: valores de la identidad personal de Margge (colores, tipografías, logo). Si llegan,
 se ajustan los tokens de P-40 con un encargo corto; no bloquea.
+
+#### Cómo retomar (planificadora)
+
+Leer esta sección E y `AGENTS.md`. La planificadora-auditora es única; avisa a la sesión cabeza y esta al usuario.
+Ciclo por entrega: reporte → `git diff work..<rama>` → `npm run check` en el worktree → capturas en
+`.capturas/<P-xx>/` → puerta → `git merge --ff-only` en `work` → `git push origin work` → bitácora → siguiente.
+Nunca `main`, nunca desplegar, nunca `--force`, ninguna ventana visible, sin borrado recursivo de worktrees.
+
+| Ejecutora (sesión) | Rama / worktree | Modelo | Estado | Reutilizable para |
+|---|---|---|---|---|
+| `p40-base-visual` | `claude/p40-base-visual-1fb309` · `.claude/worktrees/p40-base-visual-1fb309` | Opus | P-40 en curso | P-41 (diseño más exigente), luego P-45 y P-46 |
+
+#### Bitácora del rediseño
+
+- 2026-12-22 (noche): planificadora-auditora asume el frente. Checkout principal pasa a `work` (avance rápido a
+  `34436b5`). La ejecutora de P-40 reporta a la planificadora.
 
 #### Encargo P-40 (para la ejecutora)
 
