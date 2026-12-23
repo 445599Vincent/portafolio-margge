@@ -3,21 +3,43 @@
 /*
  * ——— Tokens de diseño ———
  * Para adaptar la identidad visual de Margge basta con cambiar estos valores.
- * Paleta neutra cálida + un color de acento (terracota).
+ * Paleta «Carbón y terracota». Todos los pares usados cumplen contraste AA:
+ *   · Texto `ink` sobre papel, tintes, durazno y terracota viva.
+ *   · Texto `muted` y `accent` sobre papel, tintes y durazno (no sobre terracota viva).
+ *   · Texto blanco, `paper` o `peach` sobre `carbon` e `ink`.
+ *   · `terracotta` es color de relleno: como texto solo sirve sobre `ink`, o en 24 px o más sobre `carbon`.
  */
 @theme inline {
+  /* Superficies */
   --color-paper: #f5f2ec;
-  --color-paper-2: #ebe6dd;
-  --color-ink: #171614;
-  --color-ink-2: #2a2825;
-  --color-muted: #6a645c;
-  --color-line: #dcd5ca;
-  --color-accent: #9a4a2e;
-  --color-accent-light: #e0a083;
-  --color-accent-soft: #efe0d6;
+  --color-paper-2: #e6e1d8;
+  --color-carbon: #3d3a35;
+  --color-peach: #ffb38a;
+  --color-terracotta: #e86a3d;
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), "Times New Roman", Georgia, serif;
+  /* Tintes para fichas */
+  --color-tint-clay: #ead9cc;
+  --color-tint-peach: #ffdccb;
+  --color-tint-sand: #e6e1d8;
+
+  /* Texto y líneas */
+  --color-ink: #1f1c19;
+  --color-ink-2: #3d3a35;
+  --color-muted: #4f4a43;
+  --color-line: #d3cdc2;
+
+  /* Acento de texto: la terracota viva oscurecida hasta ser legible (AA) sobre papel y durazno */
+  --color-accent: #8f3413;
+  --color-accent-light: #ffb38a;
+  --color-accent-soft: #ffdccb;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+
+  /* Formas: `rounded-card` (24 px), `rounded-card-lg` (28 px) y `rounded-pill` */
+  --radius-card: 1.5rem;
+  --radius-card-lg: 1.75rem;
+  --radius-pill: 999px;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -55,18 +77,31 @@
   }
 
   ::selection {
-    background: var(--color-accent);
-    color: var(--color-paper);
+    background: var(--color-terracotta);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--on-surface-accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
-  .on-dark :focus-visible {
-    outline-color: var(--color-accent-light);
+  /*
+   * Foco y placeholders según la superficie. Se heredan, así que se pueden anidar
+   * (p. ej. una ficha `.on-light` dentro de una sección `.on-dark`):
+   *   .on-dark  → carbón o tinta · .on-color → durazno o terracota viva · .on-light → papel, blanco o tintes
+   * Van en el contenedor de color, no en el propio enlace o botón: su anillo de foco se dibuja fuera.
+   */
+  :root,
+  .on-light {
+    --on-surface-accent: var(--color-accent);
+  }
+  .on-dark {
+    --on-surface-accent: var(--color-peach);
+  }
+  .on-color {
+    --on-surface-accent: var(--color-ink);
   }
 }
 
@@ -84,45 +119,44 @@
 }
 
 @utility font-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.95;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  /* Bricolage Grotesque no tiene cursiva: evita la inclinación artificial del navegador. */
+  & em {
+    font-style: normal;
+  }
 }
 
 @utility eyebrow {
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 /* ——— Placeholders: contenido pendiente, fácil de identificar ——— */
 @layer components {
   .ph {
-    color: var(--color-accent);
-    background: color-mix(in srgb, var(--color-accent) 8%, transparent);
-    text-decoration: underline dashed color-mix(in srgb, var(--color-accent) 55%, transparent);
+    color: var(--on-surface-accent);
+    background: color-mix(in srgb, var(--on-surface-accent) 8%, transparent);
+    text-decoration: underline dashed color-mix(in srgb, var(--on-surface-accent) 55%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-    padding-inline: 0.15em;
-    border-radius: 2px;
-  }
-
-  .on-dark .ph {
-    color: var(--color-accent-light);
-    background: color-mix(in srgb, var(--color-accent-light) 12%, transparent);
+    padding-inline: min(0.15em, 3px);
+    border-radius: min(0.3em, 6px);
   }
 
   .ph-frame {
-    background-color: var(--color-paper-2);
+    background-color: var(--color-tint-clay);
     background-image: repeating-linear-gradient(
       135deg,
       transparent 0 14px,
-      color-mix(in srgb, var(--color-ink) 4%, transparent) 14px 15px
+      color-mix(in srgb, var(--color-ink) 6%, transparent) 14px 15px
     );
   }
 }

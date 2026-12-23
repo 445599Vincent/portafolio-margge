@@ -3,18 +3,24 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/content";
 import { ArrowRight } from "./Icons";
 
-type Variant = "primary" | "secondary" | "light" | "outline-light";
+/**
+ * Sobre papel o tintes: `primary` y `secondary`.
+ * Sobre carbón o tinta: `light` y `outline-light`.
+ * Sobre durazno: `on-peach` y `secondary`.
+ */
+type Variant = "primary" | "secondary" | "light" | "outline-light" | "on-peach";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-paper hover:bg-accent",
-  secondary: "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper",
-  light: "bg-paper text-ink hover:bg-accent-light",
-  "outline-light": "border border-paper/30 text-paper hover:border-paper hover:bg-paper hover:text-ink",
+  primary: "bg-ink text-paper hover:bg-terracotta hover:text-ink",
+  secondary: "border-2 border-ink text-ink hover:bg-ink hover:text-paper",
+  light: "bg-peach text-ink hover:bg-paper",
+  "outline-light": "border-2 border-paper text-paper hover:bg-paper hover:text-ink",
+  "on-peach": "bg-ink text-paper hover:bg-paper hover:text-ink",
 };
 
 export const buttonClasses = (variant: Variant = "primary", className?: string) =>
   cn(
-    "group inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-6 text-sm font-medium tracking-wide transition-colors duration-300",
+    "group inline-flex min-h-12 items-center justify-center gap-3 rounded-pill px-6 text-[0.95rem] font-bold transition-colors duration-300",
     variants[variant],
     className,
   );

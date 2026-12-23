@@ -27,7 +27,7 @@ export function Hero() {
           </p>
 
           <h1
-            className="font-display animate-fade-up mt-6 text-[clamp(4.5rem,19vw,11.5rem)] leading-[0.85]"
+            className="font-display animate-fade-up mt-6 text-[clamp(4.5rem,19vw,11.5rem)] leading-none"
             style={delay(80)}
           >
             {first}

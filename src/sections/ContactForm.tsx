@@ -30,7 +30,7 @@ const usesNetlifyFallback = formProvider === "netlify";
 const nativeFormAction = formProvider === "formspree" && formEndpoint ? formEndpoint : "/__forms.html";
 
 const fieldBase =
-  "mt-2 block w-full rounded-none border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-base text-ink transition-colors duration-300 placeholder:text-muted/70 focus:border-ink focus:outline-none focus:ring-0 aria-[invalid=true]:border-red-700";
+  "mt-2 block w-full rounded-none border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-base text-ink transition-colors duration-300 placeholder:text-muted focus:border-ink focus:outline-none focus:ring-0 aria-[invalid=true]:border-red-700";
 
 type Props = {
   /** slug → título de los proyectos publicados (null si el título aún es provisional). */

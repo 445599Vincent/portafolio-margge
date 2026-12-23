@@ -106,7 +106,7 @@ export function Navbar({ items }: Props) {
                   aria-current={isActive(item.id) ? "true" : undefined}
                   className={cn(
                     "relative inline-flex min-h-10 items-center px-3 text-sm transition-colors duration-300 hover:text-ink",
-                    isActive(item.id) ? "text-ink" : "text-ink/60",
+                    isActive(item.id) ? "text-ink" : "text-ink/70",
                   )}
                 >
                   {item.label}

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { site } from "@/data/site";
 import { personJsonLd } from "@/lib/seo";
 import { validateContent } from "@/lib/validate-content";
@@ -11,12 +11,16 @@ import { RevealObserver } from "@/components/ui/RevealObserver";
 import { Analytics } from "@/components/analytics/Analytics";
 import "./globals.css";
 
-const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const serif = Instrument_Serif({
+const sans = DM_Sans({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
+  weight: ["400", "500", "700"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+const heading = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: "800",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -66,7 +70,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="es"
-      className={`${sans.variable} ${serif.variable}`}
+      className={`${sans.variable} ${heading.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

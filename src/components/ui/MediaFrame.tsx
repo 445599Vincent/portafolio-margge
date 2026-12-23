@@ -30,7 +30,7 @@ export function MediaFrame({
   imgClassName,
 }: Props) {
   return (
-    <div className={cn("relative overflow-hidden bg-paper-2", aspect, className)}>
+    <div className={cn("relative overflow-hidden rounded-card bg-tint-clay", aspect, className)}>
       {media.src ? (
         media.type === "video" ? (
           <video

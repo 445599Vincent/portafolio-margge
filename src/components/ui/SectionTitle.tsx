@@ -16,7 +16,7 @@ type Props = {
 export function SectionTitle({ index, eyebrow, title, description, id, className, dark }: Props) {
   return (
     <header className={cn("max-w-3xl", className)} data-reveal>
-      <p className={cn("eyebrow flex items-center gap-3", dark ? "text-paper/60" : "text-muted")}>
+      <p className={cn("eyebrow flex items-center gap-3", dark ? "text-paper/75" : "text-muted")}>
         {index && <span className={dark ? "text-accent-light" : "text-accent"}>{index}</span>}
         {index && <span aria-hidden className="h-px w-8 bg-current opacity-40" />}
         <span>{eyebrow}</span>
@@ -28,7 +28,7 @@ export function SectionTitle({ index, eyebrow, title, description, id, className
         <p
           className={cn(
             "mt-6 max-w-xl text-base leading-relaxed sm:text-lg",
-            dark ? "text-paper/70" : "text-muted",
+            dark ? "text-paper/80" : "text-muted",
           )}
         >
           {description}
